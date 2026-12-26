@@ -1,0 +1,213 @@
+{
+  "rules": {
+    "n": 64896,
+    "tp": 3812,
+    "fp": 1228,
+    "fn": 5197,
+    "tn": 54659,
+    "precision": 75.63,
+    "recall": 42.31,
+    "f1": 54.27,
+    "accuracy": 90.1,
+    "papers": {
+      "n": 9013,
+      "tp": 3338,
+      "fp": 135,
+      "fn": 1507,
+      "tn": 4033,
+      "precision": 96.11,
+      "recall": 68.9,
+      "f1": 80.26,
+      "accuracy": 81.78
+    },
+    "unverified": 0,
+    "errors": 0,
+    "precision_ci": [
+      72.92,
+      78.56
+    ],
+    "recall_ci": [
+      41.22,
+      43.38
+    ],
+    "f1_ci": [
+      53.1,
+      55.45
+    ]
+  },
+  "rule_confidence": {
+    "high": {
+      "fp": 257,
+      "tp": 3513,
+      "precision": 93.18
+    },
+    "medium": {
+      "fp": 971,
+      "tp": 299,
+      "precision": 23.54
+    }
+  },
+  "paired_rules": {
+    "n": 406,
+    "tp": 24,
+    "fp": 15,
+    "fn": 37,
+    "tn": 330,
+    "precision": 61.54,
+    "recall": 39.34,
+    "f1": 48.0,
+    "accuracy": 87.19,
+    "papers": {
+      "n": 60,
+      "tp": 20,
+      "fp": 1,
+      "fn": 11,
+      "tn": 28,
+      "precision": 95.24,
+      "recall": 64.52,
+      "f1": 76.92,
+      "accuracy": 80.0
+    },
+    "unverified": 0,
+    "errors": 0,
+    "precision_ci": [
+      33.33,
+      100.0
+    ],
+    "recall_ci": [
+      25.76,
+      55.17
+    ],
+    "f1_ci": [
+      32.88,
+      61.68
+    ]
+  },
+  "ollama": {
+    "n": 406,
+    "tp": 40,
+    "fp": 38,
+    "fn": 21,
+    "tn": 307,
+    "precision": 51.28,
+    "recall": 65.57,
+    "f1": 57.55,
+    "accuracy": 85.47,
+    "papers": {
+      "n": 60,
+      "tp": 28,
+      "fp": 12,
+      "fn": 3,
+      "tn": 17,
+      "precision": 70.0,
+      "recall": 90.32,
+      "f1": 78.87,
+      "accuracy": 75.0
+    },
+    "unverified": 46,
+    "errors": 0,
+    "precision_ci": [
+      37.04,
+      65.71
+    ],
+    "recall_ci": [
+      54.1,
+      77.14
+    ],
+    "f1_ci": [
+      45.86,
+      68.46
+    ]
+  },
+  "paired_difference": {
+    "f1_difference_pp": 9.55,
+    "ci": [
+      -6.39,
+      23.98
+    ]
+  },
+  "pdfs": {
+    "downloaded": 188,
+    "errors": 0,
+    "positive_papers": 104,
+    "gold": 200,
+    "rows": 1360,
+    "candidates": 259,
+    "unaligned": 156,
+    "parsed": {
+      "all_rows": 1054,
+      "positive": 169,
+      "recall": 84.5
+    },
+    "exact": {
+      "all_rows": 103,
+      "positive": 71,
+      "recall": 35.5
+    },
+    "contained": {
+      "all_rows": 106,
+      "positive": 74,
+      "recall": 37.0
+    },
+    "ids_without_alignment": [
+      "n19-1301",
+      "d16-1080",
+      "n19-1209",
+      "n19-1418",
+      "d16-1243",
+      "d18-1066",
+      "d18-1507",
+      "d16-1245"
+    ],
+    "missing": [
+      "d00-1308",
+      "d00-1313",
+      "d02-1029",
+      "d04-3241",
+      "d05-1020",
+      "d05-1049",
+      "n00-1025",
+      "n00-1029",
+      "n00-1044",
+      "n00-2005",
+      "n00-2011",
+      "n00-2012"
+    ]
+  },
+  "paired_pdf_rules": {
+    "n": 1360,
+    "tp": 72,
+    "fp": 28,
+    "fn": 128,
+    "tn": 1132,
+    "precision": 72.0,
+    "recall": 36.0,
+    "f1": 48.0,
+    "accuracy": 88.53,
+    "papers": {
+      "n": 188,
+      "tp": 65,
+      "fp": 1,
+      "fn": 39,
+      "tn": 83,
+      "precision": 98.48,
+      "recall": 62.5,
+      "f1": 76.47,
+      "accuracy": 78.72
+    },
+    "unverified": 0,
+    "errors": 0,
+    "precision_ci": [
+      54.7,
+      92.77
+    ],
+    "recall_ci": [
+      29.58,
+      43.58
+    ],
+    "f1_ci": [
+      40.61,
+      55.39
+    ]
+  }
+}
