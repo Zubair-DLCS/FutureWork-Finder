@@ -1,7 +1,6 @@
 """LLM extractor: reads the whole paper in chunks via any OpenAI-compatible API."""
 import json
 import os
-import re
 import urllib.request
 
 PROMPT = """Below is part of a research paper. List every piece of FUTURE RESEARCH WORK the
@@ -42,7 +41,7 @@ def chunks(records, limit=6000):
 
 
 def _norm(text):
-    return re.sub(r"\W+", "", text.lower())
+    return " ".join(text.split())
 
 
 def extract(records):
@@ -57,23 +56,25 @@ def extract(records):
             failed += 1
             continue
         for item in items:
-            if not isinstance(item, dict) or not item.get("direction"):
+            if not isinstance(item, dict) or not isinstance(item.get("direction"), str):
                 continue
-            quote = _norm(str(item.get("quote", "")))
+            if not item["direction"].strip():
+                continue
+            raw = item.get("quote")
+            quote = _norm(raw) if isinstance(raw, str) else ""
             source = next((r for r in part if len(quote) > 20 and
-                           (quote in _norm(r["text"]) or _norm(r["text"]) in quote and len(r["text"]) > 40)), None)
+                           quote == _norm(r["text"])), None)
             key = quote or _norm(item["direction"])
             if key in seen:
                 continue
             seen.add(key)
             found.append({
-                "direction": item["direction"], "quote": item.get("quote", ""),
+                "direction": item["direction"], "quote": quote,
                 "section": source["section"] if source else "?",
                 "page": source["page"] if source else "?",
                 "confidence": "verified" if source else "UNVERIFIED",
             })
     if failed:
-        print(f"Warning: {failed}/{len(parts)} chunks returned unreadable output; results are incomplete.")
-        if failed == len(parts):
-            raise RuntimeError("The model never returned valid JSON.")
+        raise RuntimeError(f"Model returned invalid JSON in {failed}/{len(parts)} chunks. "
+                           "Retry or select offline rules.")
     return found

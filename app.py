@@ -1,26 +1,70 @@
+"""Browser interface for FutureWork Finder."""
+import hashlib
 import json
+import os
 import tempfile
 from pathlib import Path
+from urllib.parse import urlsplit
+
 import streamlit as st
+
 from futurework import MAX_PAPERS
 from futurework.pipeline import analyze, to_markdown
 
+st.set_page_config(page_title="FutureWork Finder", page_icon="🔎")
 st.title("FutureWork Finder")
-files = st.file_uploader(f"Upload up to {MAX_PAPERS} papers", type="pdf", accept_multiple_files=True)
-mode = st.radio("Mode", ["rules", "llm"], horizontal=True)
+st.write("Find research directions proposed by the authors. Check each passage against its PDF page.")
+files = st.file_uploader(f"Choose up to {MAX_PAPERS} searchable PDFs", type="pdf",
+                         accept_multiple_files=True)
+mode = st.radio("Extraction method", ["rules", "llm"], horizontal=True,
+                format_func={"rules": "Offline rules", "llm": "Language model"}.get)
+ready = True
+if mode == "llm":
+    host = urlsplit(os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")).hostname
+    st.warning("Paper text will be sent to the configured model server.")
+    st.text(f"Server: {host}  •  Model: {os.getenv('LLM_MODEL', 'llama3.1:8b')}")
+    ready = st.checkbox("I agree to send these papers to this server.")
+else:
+    st.caption("No model or API key required. Rules run on the machine hosting this app.")
+
+selection = (mode, [(f.name, hashlib.sha256(f.getbuffer()).hexdigest()) for f in files])
+if st.session_state.get("selection") != selection:
+    st.session_state.pop("results", None)
+    st.session_state.selection = selection
 
 if len(files) > MAX_PAPERS:
     st.error(f"Please keep at most {MAX_PAPERS} papers.")
-elif files and st.button("Analyze"):
-    with tempfile.TemporaryDirectory() as folder, st.spinner("Reading..."):
+elif st.button("Analyze papers", type="primary", disabled=not files or not ready):
+    with tempfile.TemporaryDirectory() as folder, st.spinner("Reading papers…"):
         paths = []
         for i, f in enumerate(files, 1):
             path = Path(folder, str(i), Path(f.name).name)
             path.parent.mkdir()
-            path.write_bytes(f.getvalue())
+            path.write_bytes(f.getbuffer())
             paths.append(path)
-        results = analyze(paths, mode)
-    report = to_markdown(results)
-    st.markdown(report)
-    st.download_button("Download Markdown", report, "future_work.md")
-    st.download_button("Download JSON", json.dumps(results, indent=2), "future_work.json")
+        st.session_state.results = analyze(paths, mode)
+
+if "results" in st.session_state:
+    results = st.session_state.results
+    count = sum(len(r["items"]) for r in results)
+    st.header(f"Results · {count} candidate{'s' if count != 1 else ''}")
+    st.caption("Confidence reflects rule matches or quote matching. Check the interpretation yourself.")
+    left, right = st.columns(2)
+    left.download_button("Download Markdown", to_markdown(results), "future_work.md", "text/markdown")
+    right.download_button("Download JSON", json.dumps(results, indent=2, ensure_ascii=False),
+                          "future_work.json", "application/json")
+    for i, result in enumerate(results, 1):
+        st.divider()
+        st.text(f"{i}. {result['paper']}")
+        if result["error"]:
+            st.error("Could not analyze this PDF.")
+            st.text(result["error"])
+        elif not result["items"]:
+            st.info("No matching passages found. Check the discussion and conclusion manually.")
+        for item in result["items"]:
+            with st.container(border=True):
+                st.text(f"PDF p. {item['page']}  ·  {item['section']}  ·  {item['confidence']}")
+                st.text(item["direction"])
+                if item["direction"] != item["quote"]:
+                    st.caption("Model-supplied quotation")
+                    st.text(item["quote"])
