@@ -75,7 +75,7 @@ def test_web_session(paper):
     app.file_uploader[0].upload("paper.pdf", paper.read_bytes(), "application/pdf").run()
     app.button[0].click().run()
     assert not app.exception
-    assert len(app.get("download_button")) == 2
+    assert len(app.get("download_button")) == 4
     app.run()
     assert app.session_state["results"][0]["items"][0]["quote"] == SENTENCE
     app.file_uploader[0].clear().run()

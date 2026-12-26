@@ -39,8 +39,43 @@ Model quotes must match a complete extracted sentence longer than 20 characters 
 
 Run `python -m pytest -q` from the project root. Model responses are simulated.
 
-## Ideas for later
-Merge duplicate directions across papers, cluster by theme, rank research gaps.
+## Research gap review (web app)
+
+1. Analyze up to five English-language papers. Byte-identical uploads are rejected.
+   Review each group's passages, section labels and PDF page numbers. Check that
+   different versions of one paper are not counted as independent sources.
+2. Enter the publication year for each source in a group. Optionally exclude
+   known DOIs. A search starts in January after the latest source year.
+   Same-year work and papers between the earliest and latest sources are excluded.
+3. Select a direction, refine its terms and click **Search Crossref**.
+   Each click sends that query and search parameters to Crossref. Do not put
+   confidential text in the query. Offline grouping requires no network access.
+4. Inspect each DOI and read the full paper. Compare population, method, setting
+   and outcome before recording your decision and notes. Repeat for other groups.
+5. Export the gap review as Markdown or JSON before leaving the session.
+   A new analysis, changing files, mode, years or exclusions resets reviews.
+   Repeating a search replaces that group's results and notes.
+
+### How to interpret results
+
+Groups use source quotes, excluding unverified model output. English stop words,
+simple plural handling and a few acronym expansions normalize the terms.
+Each new member needs two shared topic terms and at least 0.55 Sørensen–Dice
+similarity with every member. Recurrence counts distinct uploaded files.
+Grouping is order-sensitive and can miss paraphrases or combine unrelated ideas.
+
+The app screens the first 20 Crossref results per query. Only dated journal
+articles, proceedings articles and posted content with a DOI are eligible.
+Posted content can include preprints. The app uses Crossref's issued date.
+It filters duplicate DOIs and requires topic overlap. A possible follow-up
+requires a reporting phrase and at least two shared terms in one abstract
+sentence, covering at least 70% of each source's topic terms. Simple uncertainty
+and negation filters suppress some misleading matches. Query-only matches from
+sparse passages cannot qualify as evidence. A result may still be unrelated.
+
+Incomplete indexing, absent abstracts and vocabulary differences limit recall.
+No automatic verdict establishes that a gap is open or closed. The app does
+not fetch full texts. The CLI continues to export per-paper findings only.
 
 PDF reading uses PyMuPDF (AGPL licence); check this before choosing your repo's licence.
 

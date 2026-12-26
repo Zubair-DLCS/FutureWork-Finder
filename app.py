@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 import streamlit as st
 
 from futurework import MAX_PAPERS
+from futurework.review import review
 from futurework.pipeline import analyze, to_markdown
 
 st.set_page_config(page_title="FutureWork Finder", page_icon="🔎")
@@ -30,10 +31,13 @@ else:
 selection = (mode, [(f.name, hashlib.sha256(f.getbuffer()).hexdigest()) for f in files])
 if st.session_state.get("selection") != selection:
     st.session_state.pop("results", None)
+    st.session_state.pop("review", None)
     st.session_state.selection = selection
 
 if len(files) > MAX_PAPERS:
     st.error(f"Please keep at most {MAX_PAPERS} papers.")
+elif len({digest for _, digest in selection[1]}) < len(files):
+    st.error("Remove duplicate PDF files before comparing papers.")
 elif st.button("Analyze papers", type="primary", disabled=not files or not ready):
     with tempfile.TemporaryDirectory() as folder, st.spinner("Reading papers…"):
         paths = []
@@ -43,9 +47,13 @@ elif st.button("Analyze papers", type="primary", disabled=not files or not ready
             path.write_bytes(f.getbuffer())
             paths.append(path)
         st.session_state.results = analyze(paths, mode)
+        st.session_state.pop("review", None)
+        st.session_state.batch = st.session_state.get("batch", 0) + 1
 
 if "results" in st.session_state:
     results = st.session_state.results
+    review(results)
+    st.divider()
     count = sum(len(r["items"]) for r in results)
     st.header(f"Results · {count} candidate{'s' if count != 1 else ''}")
     st.caption("Confidence reflects rule matches or quote matching. Check the interpretation yourself.")
