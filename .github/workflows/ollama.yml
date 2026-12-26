@@ -32,7 +32,7 @@ jobs:
       - name: Start local Ollama and load llama3.1:8b
         run: |
           docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.12.3
-          curl -fsS --retry 12 --retry-connrefused --retry-delay 2 http://localhost:11434/api/version
+          curl -fsS --retry 12 --retry-all-errors --retry-delay 2 http://localhost:11434/api/version
           for attempt in 1 2 3; do
             if docker exec ollama ollama pull llama3.1:8b >pull.log 2>&1; then break; fi
             tail -c 500 pull.log
