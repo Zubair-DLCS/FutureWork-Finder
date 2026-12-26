@@ -1,0 +1,1 @@
+MAX_PAPERS = 5
