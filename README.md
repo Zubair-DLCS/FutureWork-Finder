@@ -79,3 +79,14 @@ not fetch full texts. The CLI continues to export per-paper findings only.
 
 PDF reading uses PyMuPDF (AGPL licence); check this before choosing your repo's licence.
 
+
+## Live Ollama integration test
+
+Start Ollama on localhost, run `ollama pull llama3.1:8b`, then run
+`python -m pytest -vs tests/live_ollama.py` from the project root.
+The test deliberately ignores LLM environment overrides. It uses generated
+PDFs to check the CLI, a negative control, Streamlit consent, two-paper
+extraction, exact quotes, source locations and recurrence. It does not send
+personal PDFs or contact Crossref. The separate Live Ollama workflow runs
+these checks with a local Ollama container on an Ubuntu GitHub Actions runner.
+The standard test suite does not require a running model.

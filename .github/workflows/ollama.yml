@@ -1,0 +1,50 @@
+name: Live Ollama
+on:
+  workflow_dispatch:
+  push:
+    branches: [ci/live-ollama, main]
+    paths:
+      - '.github/workflows/ollama.yml'
+      - 'tests/live_ollama.py'
+      - 'futurework/**'
+      - 'requirements.txt'
+      - 'app.py'
+      - 'main.py'
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install dependencies and run unit tests
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest -q
+      - name: Start local Ollama and load llama3.1:8b
+        run: |
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.12.3
+          curl -fsS --retry 12 --retry-connrefused --retry-delay 2 http://localhost:11434/api/version
+          for attempt in 1 2 3; do
+            if docker exec ollama ollama pull llama3.1:8b >pull.log 2>&1; then break; fi
+            tail -c 500 pull.log
+            sleep 5
+          done
+          docker exec ollama ollama show llama3.1:8b
+          curl -fsS http://localhost:11434/api/tags
+      - name: Run CLI and Streamlit against the live model
+        run: python -m pytest -vs tests/live_ollama.py
+      - name: Verify actual chat requests
+        if: always()
+        run: |
+          docker logs ollama >server.log 2>&1
+          tail -n 20 server.log
+          test "$(grep -cE '200 .*POST .*chat/completions' server.log)" -ge 4
