@@ -19,10 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install dependencies and run unit tests
@@ -47,4 +47,4 @@ jobs:
         run: |
           docker logs ollama >server.log 2>&1
           tail -n 20 server.log
-          test "$(grep -cE '200 .*POST .*chat/completions' server.log)" -ge 3
+          test "$(grep -cE '200 .*POST .*chat/completions' server.log)" -ge 4

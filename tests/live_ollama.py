@@ -53,8 +53,11 @@ def test_cli(tmp_path):
 def test_streamlit():
     app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=600).run()
     app.radio[0].set_value("llm").run()
+    # AppTest resets pending uploads on each rerun. Submit both as one batch.
     for name, sentence in [("first", A), ("second", B)]:
-        app.file_uploader[0].upload(f"{name}.pdf", pdf(sentence), "application/pdf").run()
+        app.file_uploader[0].upload(f"{name}.pdf", pdf(sentence), "application/pdf")
+    app.run()
+    assert [f.name for f in app.file_uploader[0].value] == ["first.pdf", "second.pdf"]
     assert app.button[0].disabled
     app.checkbox[0].check().run()
     assert not app.button[0].disabled
