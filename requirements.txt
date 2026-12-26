@@ -1,3 +1,4 @@
 pymupdf>=1.24
-streamlit>=1.35
+streamlit>=1.69,<2
 pytest
+requests>=2.31,<3

@@ -1,7 +1,7 @@
 """Offline extractor: future-work sections plus cue phrases. No model needed."""
 import re
 
-SECTION = re.compile(r"future|open (issues|challenges|problems|research)|research (gaps|directions|agenda)", re.I)
+SECTION = re.compile(r"^(?:future (?:work|research|studies|directions?|perspectives?|investigations?)|open (issues|challenges|problems|research)|research (gaps|directions|agenda))\b", re.I)
 STRONG = re.compile(
     r"future (work|research|stud(y|ies)|directions?|investigations?|efforts?)|"
     r"in (the )?future\b|we (plan|intend|aim|hope) to (\w+ )?(explore|extend|investigate|study|evaluate|address|improve|develop)|"
