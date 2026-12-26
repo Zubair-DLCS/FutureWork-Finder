@@ -18,7 +18,7 @@ def corpus(path):
         for index, r in enumerate(csv.DictReader(stream)):
             section = re.sub(r"^(?:\d+(?:\.\d+)*|[IVX]+|[A-H])[.)]?\s+", "", r["chapter"])
             data[r["id"]].append((index, int(r["label"]), dict(
-                text=" ".join(r["text"].split()), section=section, page=1)))
+                text=" ".join(r["text"].split()).capitalize(), section=section, page=1)))
     # The source CSV is sorted by label. Break that ordering without using labels.
     for rows in data.values():
         rows.sort(key=lambda row: hashlib.sha256(row[2]["text"].encode()).digest())
