@@ -4,6 +4,7 @@ on:
   push:
     branches: [feature/hybrid-extraction]
     paths:
+      - 'futurework/hybrid.py'
       - 'benchmarks/paired_live.py'
       - '.github/workflows/paired.yml'
 

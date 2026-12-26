@@ -19,7 +19,9 @@ EXPLICIT = re.compile(
 ATTRIBUTED = re.compile(r"\bet al\.?.{0,45}\b(?:plan|suggest|propose|intend|recommend|leave|left|argue)", re.I)
 COMPLETED = re.compile(r"\b(?:we (?:have )?(?:showed|presented|proposed|evaluated|demonstrated|introduced|found)|our results (?:show|demonstrate))\b", re.I)
 PROMPT = """Classify the numbered candidate sentences from a scientific paper.
-Return only a JSON array of integer IDs, or [] if none qualify.
+Return {"selected":[1,3]} if the sentences with IDs 1 and 3 qualify.
+If none qualify, return {"selected":[]}. Use only actual candidate IDs.
+Consider proposed alternative experiments even if written as possibilities.
 Select only sentences where these authors propose concrete follow-up research,
 explicitly leave a problem for later, or continue a proposal from the preceding sentence.
 Reject completed findings, the current paper's goals, general capabilities or hopes
@@ -56,22 +58,25 @@ def select_ids(payload):
     prompt = PROMPT + json.dumps(payload, ensure_ascii=False)
     allowed = {row["id"] for row in payload}
     for attempt in range(2):
-        raw = llm.ask(prompt)
+        raw = llm.ask(prompt, allowed_ids=allowed)
         try:
-            ids = json.loads(raw.strip())
+            obj = json.loads(raw.strip())
+            ids = obj["selected"] if isinstance(obj, dict) and set(obj) == {"selected"} else None
         except (ValueError, TypeError, AttributeError):
             ids = None
         if isinstance(ids, list) and all(type(i) is int and i in allowed for i in ids):
             return set(ids)
-        prompt = "Output a JSON list of valid integer IDs only. No prose.\n" + prompt
+        prompt = "Return a JSON object with just the selected array. No prose.\n" + prompt
     raise ValueError("Invalid sentence IDs from the model. Retry or choose Hybrid offline.")
 
 
-def extract(records, verify=False):
+def extract(records, verify=False, review_queue=None):
+    """Return automatic selections. An optional list receives unselected candidates."""
     selected = {}
     pending = []
     size = 0
     scores = {}
+    candidates = []
 
     def flush():
         if pending:
@@ -85,6 +90,7 @@ def extract(records, verify=False):
         scores[i] = score
         if not candidate:
             continue
+        candidates.append(i)
         if confident:
             selected[i] = "strong intent"
         elif not verify:
@@ -102,6 +108,10 @@ def extract(records, verify=False):
             pending.append(row)
             size += length
     flush()
+    if review_queue is not None:
+        for idx in sorted(candidates, key=lambda i: -scores[i]):
+            if idx not in selected:
+                review_queue.append(dict(**records[idx], score=round(scores[idx], 4)))
     output = []
     for i in sorted(selected):
         r = records[i]

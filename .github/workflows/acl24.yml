@@ -4,6 +4,7 @@ on:
   push:
     branches: [feature/hybrid-extraction]
     paths:
+      - 'futurework/hybrid.py'
       - 'benchmarks/acl24.py'
       - '.github/workflows/acl24.yml'
 

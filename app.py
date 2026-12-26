@@ -80,3 +80,12 @@ if "results" in st.session_state:
                 if item["direction"] != item["quote"]:
                     st.caption("Model-supplied quotation")
                     st.text(item["quote"])
+
+        queue = result.get("review_queue", [])
+        if queue:
+            with st.expander(f"Other passages to check ({len(queue)})"):
+                st.caption("These passages did not pass automatic selection. They are ordered by "
+                           "classifier score and appear only in the paper JSON, outside the findings.")
+                for passage in queue:
+                    st.text(f"PDF p. {passage['page']} · {passage['section']}")
+                    st.text(passage["text"])

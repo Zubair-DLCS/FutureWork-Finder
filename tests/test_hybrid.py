@@ -16,9 +16,10 @@ def test_intent_over_heading():
 def test_source_only_and_context(monkeypatch):
     context = row("We evaluated the model on six benchmarks.")
     target = row("An intriguing question is whether the method generalizes across populations.")
-    def ask(prompt):
+    def ask(prompt, *, allowed_ids):
+        assert 1 in allowed_ids
         assert context["text"] in prompt and target["text"] in prompt
-        return "[1, 1]"
+        return '{"selected":[1,1]}'
     monkeypatch.setattr(llm, "ask", ask)
     items = hybrid.extract([context, target], verify=True)
     assert len(items) == 1 and items[0]["quote"] == items[0]["direction"] == target["text"]
@@ -26,7 +27,7 @@ def test_source_only_and_context(monkeypatch):
 
 @pytest.mark.parametrize("raw", ['[false]', '[-1]', '[9]', '{"id":0}', '["made up"]', 'oops'])
 def test_reject_invalid_ids(monkeypatch, raw):
-    monkeypatch.setattr(llm, "ask", lambda p: raw)
+    monkeypatch.setattr(llm, "ask", lambda p, **kw: '{"selected":' + raw + "}")
     with pytest.raises(ValueError):
         hybrid.select_ids([{"id": 0}])
 
@@ -47,3 +48,33 @@ def test_wrapped_and_references(tmp_path):
 def test_unknown_mode():
     with pytest.raises(ValueError):
         analyze(["unused.pdf"], "typo")
+
+
+def test_queue_does_not_pollute_findings_or_groups():
+    from futurework.gaps import compare
+    from futurework.pipeline import to_markdown
+    rows = [row("An intriguing question is whether the method generalizes across populations."),
+            row("In future work, we will explore more clinical settings.")]
+    queue = []
+    items = hybrid.extract(rows, review_queue=queue)
+    results = [dict(paper="paper.pdf", error=None, items=items, review_queue=queue)]
+    assert len(queue) == len(items) == 1
+    assert queue[0]["text"] == rows[0]["text"]
+    assert queue[0]["text"] not in to_markdown(results)
+    assert len(compare(results)) == 1
+    assert compare(results)[0]["sources"][0]["quote"] == rows[1]["text"]
+
+
+def test_wire_schema(monkeypatch):
+    import io
+    import json
+
+    def fake(request, timeout):
+        body = json.loads(request.data)
+        schema = body["response_format"]["json_schema"]["schema"]
+        assert schema["properties"]["selected"]["items"]["enum"] == [2, 7]
+        return io.BytesIO(json.dumps({"choices": [{"message": {
+            "content": '{"selected":[7]}'}}]}).encode())
+
+    monkeypatch.setattr(llm.urllib.request, "urlopen", fake)
+    assert hybrid.select_ids([{"id": 2}, {"id": 7}]) == {7}

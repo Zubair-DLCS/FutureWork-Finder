@@ -6,9 +6,8 @@ from .reader import read_paper
 def analyze(paths, mode="hybrid"):
     if not 1 <= len(paths) <= MAX_PAPERS:
         raise ValueError(f"Give between 1 and {MAX_PAPERS} papers.")
-    engines = {"hybrid": hybrid.extract, "rules": rules.extract, "llm": llm.extract,
-               "hybrid-llm": lambda rows: hybrid.extract(rows, verify=True)}
-    if mode not in engines:
+    engines = {"rules": rules.extract, "llm": llm.extract}
+    if mode not in (*engines, "hybrid", "hybrid-llm"):
         raise ValueError("Unknown extraction method")
     results = []
     for path in map(Path, paths):
@@ -16,8 +15,14 @@ def analyze(paths, mode="hybrid"):
             records = read_paper(path)
             if not records:
                 raise ValueError("No text found (scanned PDF? run OCR first).")
-            items = engines[mode](records)
-            results.append({"paper": path.name, "items": items, "error": None})
+            result = {"paper": path.name, "error": None}
+            if mode in engines:
+                result["items"] = engines[mode](records)
+            else:
+                result["review_queue"] = []
+                result["items"] = hybrid.extract(records, verify=mode == "hybrid-llm",
+                                                 review_queue=result["review_queue"])
+            results.append(result)
         except Exception as error:  # one bad paper must not stop the others
             results.append({"paper": path.name, "items": [], "error": str(error)})
     return results
