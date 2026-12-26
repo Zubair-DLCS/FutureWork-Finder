@@ -1,18 +1,22 @@
 from pathlib import Path
-from . import MAX_PAPERS, llm, rules
+from . import MAX_PAPERS, llm, rules, hybrid
 from .reader import read_paper
 
 
-def analyze(paths, mode="rules"):
+def analyze(paths, mode="hybrid"):
     if not 1 <= len(paths) <= MAX_PAPERS:
         raise ValueError(f"Give between 1 and {MAX_PAPERS} papers.")
+    engines = {"hybrid": hybrid.extract, "rules": rules.extract, "llm": llm.extract,
+               "hybrid-llm": lambda rows: hybrid.extract(rows, verify=True)}
+    if mode not in engines:
+        raise ValueError("Unknown extraction method")
     results = []
     for path in map(Path, paths):
         try:
             records = read_paper(path)
             if not records:
                 raise ValueError("No text found (scanned PDF? run OCR first).")
-            items = (llm if mode == "llm" else rules).extract(records)
+            items = engines[mode](records)
             results.append({"paper": path.name, "items": items, "error": None})
         except Exception as error:  # one bad paper must not stop the others
             results.append({"paper": path.name, "items": [], "error": str(error)})

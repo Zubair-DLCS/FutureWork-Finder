@@ -2,7 +2,7 @@ name: Live Ollama
 on:
   workflow_dispatch:
   push:
-    branches: [ci/live-ollama, main]
+    branches: [ci/live-ollama, feature/hybrid-extraction, main]
     paths:
       - '.github/workflows/ollama.yml'
       - 'tests/live_ollama.py'
@@ -47,4 +47,4 @@ jobs:
         run: |
           docker logs ollama >server.log 2>&1
           tail -n 20 server.log
-          test "$(grep -cE '200 .*POST .*chat/completions' server.log)" -ge 4
+          test "$(grep -cE '200 .*POST .*chat/completions' server.log)" -ge 5

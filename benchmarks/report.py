@@ -70,7 +70,7 @@ def pdf_audit(data, folder):
         path = folder / (key+".pdf")
         if not path.exists():
             continue
-        result = analyze([path])[0]
+        result = analyze([path], mode="rules")[0]
         if result["error"]:
             audit[key] = {"error":True}
             continue

@@ -17,16 +17,20 @@ st.title("FutureWork Finder")
 st.write("Find research directions proposed by the authors. Check each passage against its PDF page.")
 files = st.file_uploader(f"Choose up to {MAX_PAPERS} searchable PDFs", type="pdf",
                          accept_multiple_files=True)
-mode = st.radio("Extraction method", ["rules", "llm"], horizontal=True,
-                format_func={"rules": "Offline rules", "llm": "Language model"}.get)
+mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "rules", "llm"], horizontal=True,
+                format_func={"hybrid": "Hybrid offline", "hybrid-llm": "Hybrid + Ollama",
+                             "rules": "Legacy rules", "llm": "Legacy model"}.get)
 ready = True
-if mode == "llm":
+if mode.startswith("hybrid"):
+    st.caption("Selects original passages using intent cues and a trained classifier. "
+               "Hybrid + Ollama also reviews uncertain candidates with nearby text.")
+if mode in ("llm", "hybrid-llm"):
     host = urlsplit(os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")).hostname
     st.warning("Paper text will be sent to the configured model server.")
     st.text(f"Server: {host}  •  Model: {os.getenv('LLM_MODEL', 'llama3.1:8b')}")
     ready = st.checkbox("I agree to send these papers to this server.")
 else:
-    st.caption("No model or API key required. Rules run on the machine hosting this app.")
+    st.caption("Runs on the machine hosting this app. No external model or API key required.")
 
 selection = (mode, [(f.name, hashlib.sha256(f.getbuffer()).hexdigest()) for f in files])
 if st.session_state.get("selection") != selection:
@@ -56,7 +60,7 @@ if "results" in st.session_state:
     st.divider()
     count = sum(len(r["items"]) for r in results)
     st.header(f"Results · {count} candidate{'s' if count != 1 else ''}")
-    st.caption("Confidence reflects rule matches or quote matching. Check the interpretation yourself.")
+    st.caption("Labels describe selection methods. Check the passage and its meaning before citing.")
     left, right = st.columns(2)
     left.download_button("Download Markdown", to_markdown(results), "future_work.md", "text/markdown")
     right.download_button("Download JSON", json.dumps(results, indent=2, ensure_ascii=False),

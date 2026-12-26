@@ -1,40 +1,63 @@
-"""Read a PDF into (section, page, sentence) records."""
+"""Read searchable PDF text with page-level evidence and section boundaries."""
 import re
+import unicodedata
 import pymupdf
 
 HEADING = re.compile(
     r"^(?:(?:\d+(?:\.\d+)*|[IVX]+|[A-H])[.)]?\s+)?"
     r"((?:abstract|introduction|related work|method\w*|experiments?|results|discussion|"
-    r"limitations?|conclusions?|future|open (?:issues|challenges|problems|research)|"
-    r"research (?:gaps|directions|agenda)|challenges|references|bibliography|"
-    r"acknowledg\w+|appendix)\b[^.?!]{0,70})$", re.I)
+    r"limitations?|conclusions?|future (?:works?|directions?|research|studies|perspectives?)|"
+    r"outlook|summary|perspectives?|concluding remarks|broader impact|ethic\w*|"
+    r"open (?:issues|challenges|problems|research)|research (?:gaps|directions|agenda)|"
+    r"challenges|references|bibliography|acknowledg\w+|appendi(?:x|ces))\b[^.?!]{0,70})[:.]?$", re.I)
+BOUNDARY = re.compile(r'(?<!et al\.)(?<!e\.g\.)(?<!i\.e\.)(?<!Fig\.)(?<!Eq\.)(?<!Dr\.)(?<=[.?!])\s+(?=[A-Z(\["“•])')
 
 
 def read_paper(path):
-    records, section, buffer, page_no = [], "Front matter", [], 1
+    records, section, buffer = [], "Front matter", []
+    in_references = in_appendix = False
 
     def flush():
         text = re.sub(r"(\w)-\n(?=[a-z])", r"\1", "\n".join(buffer))
-        text = " ".join(text.split())
-        for s in re.split(r"(?<!et al\.)(?<!e\.g\.)(?<!i\.e\.)(?<=[.?!])\s+(?=[A-Z(\[])", text):
+        for s in BOUNDARY.split(" ".join(text.split())):
             if s:
-                records.append({"section": section, "page": page_no, "text": s})
+                records.append({"section": section, "page": number, "text": s})
         buffer.clear()
 
     with pymupdf.open(path) as doc:
         for number, page in enumerate(doc, 1):
-            for line in page.get_text().splitlines():
-                line = line.strip()
-                match = HEADING.match(line)
-                if match and line[0] in "0123456789ABCDEFGHIVXLOR":
+            previous = ""
+            for raw in page.get_text().splitlines():
+                before, previous = previous, raw.strip()
+                line = unicodedata.normalize("NFKC", raw).replace("\u00ad", "").strip()
+                match = HEADING.fullmatch(line)
+                if match:
+                    title = match.group(1).strip().rstrip(":")
+                    numbered = line != match.group(1) and line[0].isdigit() or bool(re.fullmatch(r"\d+(?:\.\d+)*", before))
+                    if re.match("references|bibliography", title, re.I) and not re.fullmatch(
+                            r"(?:references|bibliography)(?: and notes)?", title, re.I):
+                        match = None
+                    elif re.match("conclusion|future |limitation|summary|discussion", title, re.I):
+                        if not re.fullmatch(r"(?:conclusions?|limitations?|future (?:works?|directions?|research|studies|perspectives?)|summary|discussion)(?:[, :&]+(?:and |& )?(?:conclusions?|future (?:works?|research|directions?|studies)|limitations?|discussion|outlook|analysis|perspectives?|implications|recommendations?|broader impacts?))*", title, re.I):
+                            match = None
+                        elif (not numbered and before and not before.endswith((".", "?", "!", ":"))
+                              and title.lower() in ("conclusion", "conclusions") and len(before.split()) < 4):
+                            match = None
+                    elif not numbered and (title[0].islower() and not title.islower() or title.endswith("-") or len(title.split()) > 6):
+                        match = None
+                if (match and (not line.endswith(".") or (line[0].isupper() and len(line.split()) <= 3))
+                        and not re.search(r"\b(?:will|should|could|may|would|can|is|are|we|includes?|involves?)\b", line, re.I)):
+                    next_section = match.group(1).strip().rstrip(":")
+                    if in_references and not re.fullmatch(r"appendi(?:x|ces)(?: [A-Z])?", next_section, re.I):
+                        continue
                     flush()
-                    section = match.group(1).strip()
-                    if re.match(r"references|bibliography", section, re.I):
-                        section = "References"
-                elif line and not line.isdigit():
+                    if in_references:
+                        in_appendix = True
+                    section = ("Appendix / " if in_appendix else "") + next_section
+                    in_references = bool(re.match(r"references|bibliography", next_section, re.I))
+                elif line and not line.isdigit() and not in_references:
+                    if line.startswith(("•", "▪")):
+                        flush()
                     buffer.append(line)
-            flush()  # keeps page numbers accurate
-            page_no = number + 1
-
-    # Appendices after the references are kept; the reference list is not.
-    return [r for r in records if r["section"] != "References"]
+            flush()
+    return records

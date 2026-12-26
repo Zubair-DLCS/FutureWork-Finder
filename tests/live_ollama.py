@@ -69,3 +69,12 @@ def test_streamlit():
     groups = app.session_state["review"]["groups"]
     assert len(groups) == 1 and groups[0]["recurring"] and groups[0]["papers"] == [1, 2]
     assert len(app.get("download_button")) == 4
+
+
+def test_live_id_selection():
+    from futurework import hybrid
+    rows = [dict(page=3, section="Conclusion", text=CONTROL),
+            dict(page=3, section="Conclusion", text="Another avenue is to test alternative navigation strategies.")]
+    result = hybrid.extract(rows, verify=True)
+    assert [item["quote"] for item in result] == [rows[1]["text"]]
+    assert result[0]["confidence"] == "context reviewed"
