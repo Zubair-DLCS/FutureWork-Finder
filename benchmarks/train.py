@@ -10,6 +10,8 @@ from futurework.intent import features
 
 
 def train(path):
+    output = Path(sys.argv[2] if len(sys.argv) > 2 else "output")
+    output.mkdir(parents=True, exist_ok=True)
     data = corpus(path)
     keys = list(data)
     # Exclude the first 200 previous benchmark IDs and reserve 1600 more.
@@ -34,7 +36,7 @@ def train(path):
         for t in [.25,.35,.4,.45,.5,.55,.6,.65,.7,.75,.8]:
             print(t,[round(float(m),4) for m in precision_recall_fscore_support(
                 [y for r,y in dev],prob>=t,average="binary")[:3]],flush=True)
-        Path(f"/tmp/intent{c}.json").write_text(json.dumps(model,separators=(',',':'),sort_keys=True))
+        (output / f"intent{c}.json").write_text(json.dumps(model,separators=(',',':'),sort_keys=True))
 
 
 if __name__ == '__main__':

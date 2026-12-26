@@ -21,7 +21,7 @@ class Context:
 
 if __name__ == "__main__":
     data = heldout(corpus(sys.argv[1]))
-    for key in list(data)[:100][int(sys.argv[2])::5]:
+    for key in list(data)[:100][int(sys.argv[2])::10]:
         try:
             result = score(data[key], Context)
         except Exception as exc:

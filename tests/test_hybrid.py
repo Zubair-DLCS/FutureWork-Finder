@@ -17,17 +17,17 @@ def test_source_only_and_context(monkeypatch):
     context = row("We evaluated the model on six benchmarks.")
     target = row("An intriguing question is whether the method generalizes across populations.")
     def ask(prompt, *, allowed_ids):
-        assert 1 in allowed_ids
+        assert "s1" in allowed_ids
         assert context["text"] in prompt and target["text"] in prompt
-        return '{"selected":[1,1]}'
+        return '{"s1":"FUTURE"}'
     monkeypatch.setattr(llm, "ask", ask)
     items = hybrid.extract([context, target], verify=True)
     assert len(items) == 1 and items[0]["quote"] == items[0]["direction"] == target["text"]
 
 
-@pytest.mark.parametrize("raw", ['[false]', '[-1]', '[9]', '{"id":0}', '["made up"]', 'oops'])
+@pytest.mark.parametrize("raw", ['[false]', '[-1]', '[9]', '{"id":0}', '["made up"]', 'oops', '{"s0":"yes"}', '{"s0":"FUTURE","s2":"OTHER"}'])
 def test_reject_invalid_ids(monkeypatch, raw):
-    monkeypatch.setattr(llm, "ask", lambda p, **kw: '{"selected":' + raw + "}")
+    monkeypatch.setattr(llm, "ask", lambda p, **kw: raw)
     with pytest.raises(ValueError):
         hybrid.select_ids([{"id": 0}])
 
@@ -72,9 +72,9 @@ def test_wire_schema(monkeypatch):
     def fake(request, timeout):
         body = json.loads(request.data)
         schema = body["response_format"]["json_schema"]["schema"]
-        assert schema["properties"]["selected"]["items"]["enum"] == [2, 7]
+        assert schema["required"] == ["s2", "s7"] and not schema["additionalProperties"]
         return io.BytesIO(json.dumps({"choices": [{"message": {
-            "content": '{"selected":[7]}'}}]}).encode())
+            "content": '{"s2":"OTHER","s7":"FUTURE"}'}}]}).encode())
 
     monkeypatch.setattr(llm.urllib.request, "urlopen", fake)
     assert hybrid.select_ids([{"id": 2}, {"id": 7}]) == {7}
