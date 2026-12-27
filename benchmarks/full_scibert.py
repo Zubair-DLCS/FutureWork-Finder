@@ -94,7 +94,7 @@ def experiment(name, data, output, device):
         print(name,history[-1],flush=True)
         if best is None or choice[:2] > best[:2]:
             best,selected = choice,epoch
-            save_file(net.state_dict(),str(path),metadata={'threshold':str(choice[-1])})
+            save_file({k: v.contiguous() for k,v in net.state_dict().items()},str(path),metadata={'threshold':str(choice[-1])})
         if epoch < 4:
             hard = mine(y,probabilities(net,rows,device))
     net.load_state_dict(load_file(str(path)))

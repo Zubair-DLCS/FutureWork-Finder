@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feature/scibert-gpu]
-    paths: ['.github/workflows/full_scibert.yml']
+    paths: ['.github/workflows/full_scibert.yml', 'benchmarks/full_scibert.py']
 permissions:
   contents: read
 jobs:
