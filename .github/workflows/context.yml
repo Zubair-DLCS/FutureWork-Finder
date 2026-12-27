@@ -1,0 +1,29 @@
+name: Full context BERT
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/context-full]
+    paths: ['.github/workflows/context.yml']
+permissions:
+  contents: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: bash benchmarks/context_setup.sh
+      - run: python -u -m benchmarks.train_context
+      - uses: actions/upload-artifact@v4
+        with:
+          name: context-model
+          path: context-model/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: context-results
+          path: context_results.json

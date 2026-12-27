@@ -1,0 +1,486 @@
+[
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC1247630.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "53dd637f45460c6d940c232a6cb0cec47cecb82d"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC1474522.nxml.gz.xml.EMILY_ELIZABETH_MAYLA.xml",
+    "sha": "23382809131ba8bf92eda78d89ab84bf340aa148"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC1533075.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "eb99f072492bb254176efe90da0f5c1fdf9e1778"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC1626394.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "67d791edaf10250556a90824a031090db3baaa0e"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC2009866.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "09d9d3588677803fc8e6dcaf31e5d8ace4fcc61f"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC2265032.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "d2aa14b08175c30e95ee1a3c852e7a6354a8d31e"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC2396486.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "5d0ca8a8509e037265e495e340f35868d188d33f"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC2516588.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "8229386e697d109aaba734d474c70e908abac882"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC2672462.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "ae821bc0f294f975102e9a64ce6bbea54f98940e"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC2874300.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "3285bf99f834cabb3a13d98f66ba2c20bc8fb535"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC2885310.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "9cfa81fe1fb11bb9b74d7fb290057521cf6e6ac3"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC2889879.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "1a6d4486b2c41a90d9b29a09deaeb07208654714"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC2898025.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "bfa3d0e3c7aa298c6c1a57b11df3db1620642a6e"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC2999828.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "8a06b8112e1c5a1fec9bc617bd80d83d3fdefc0c"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3205727.nxml.gz.xml.EMILY_ELIZABETH_MAYLA.xml",
+    "sha": "36cbce05aaa25a54bfe734e24e447d0166a22c8c"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3272870.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "7f10415978a89b399f1f72689b63b22ca079d91e"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3279448.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "8cbb00168f7e99c7fb6e21803055f4ee2f95ca93"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3313761.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "aaa2665fe0519fd9e6566cb8689ab981232aa34e"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3342123.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "3de6176a43e7a657900ea0f91a145db0184cdf6f"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3348565.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "df616ad19aa5e2eebec97258d0124db0a84b16bb"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3373750.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "3a8d731da965fe1e2a0b273f91c08a83e76e2a4f"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3400371.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "adf413ab99b45f8b5fda9ffa4c13e388101165af"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3427250.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "7fe66ce31d5780a56f0d084ca57b58e8997dba32"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3513049.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "f8407bec4aaeb6c53a7e645166ce181aa763c6d5"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3679768.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "f9f8a04d035e81bd192f0111d602b8d7797ed754"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3800883.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "c2dd74f3bc07fd8e9ea530152e4b07782fbd532f"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3914197.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "aafa55b464c5f4ab58d6ffef08610b46d7775be0"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3915248.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "bd8ddb7061ff60e3607e8478bde91d12c639f262"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC3933411.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "ddd25c28a2be78a6cf41a92dbe1ea0c02e73e76e"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4122855.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "12ab6b97b1c16fac739753e80ae7b8b47998e93c"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4304064.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "b295d6c042d95bbee491cef24caa18721f5349b0"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4311629.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "f440b9418fc4ad50e0a9a5e4eac15e865f141998"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4352710.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "bad792e03dc7fdc6f36e07edd1a48466d0c9bdd8"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4377896.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "f7d59a25c082af410b087fbdf1c60992eae0834d"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4428817.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "d1f83a7f0e474091a0eee2a03a5f153a91826c37"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4500436.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "ffb75b533fa924de2590b7ce5b089d146d8334be"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4564405.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "d65a22113f3609851aea4dda63ca5f4776e06169"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4653409.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "9205bdcc187edc8e63228f5c082dc4117dd24e48"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4653418.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "c92514c1c375810581cd62175d57f09b4b57454f"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4683322.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "fd748a4d4c07c95974c68f32aa681591f067b28b"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4859539.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "9c15f245dc6e707fb07e535fb419b8b3714c7ed5"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4897523.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "aaad05c586c9b6d1fd126079a5086dee814aace5"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4954778.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "90cf2e146bd0060dbb94b47e73b0b517ae740329"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC4992225.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "d0dbb13a849d0552639e854a2f67dea5540d9afd"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC5030620.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "01e62d34c1c995a8ad0c3168e2f4087d4c707639"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC5143410.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "6df81843312de69b1f8c7a1bfd6baf8a3d72c637"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC5187359.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "9eef2704b5c80da30fb68cfce817b9798878cbc5"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC5273824.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "c266ad27aae7e430c122369ff9d55a08b357f7fe"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC5501061.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "8ce1915eb9e6007b14792cfb11c33bbbadd398fe"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC5540678.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "db15c0334681a75e9a4de4d37627a09bcf11b9ba"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC5685050.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "2d97af1c527c6ea9e021c8a41f26173d6dd5432e"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC5812027.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "378c92476961356790060a6e956be7b64e43aba5"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC6000839.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "e8751d9f5d521dc8b6964bd3964e2832516d75bb"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC6011374.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "376accc7081743ac5184e5398017e01e9bccbd97"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC6022422.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "f2500c2c43fa0545bf52b0d0fa1a310d4358524c"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC6029118.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "5b891953dceae0fa63a443d84b4c16a3d8e181a5"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC6033232.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "8f140c1383f63e3a0ffe1433888156ab6405767e"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC6039335.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "db9c545d2d250f54102d422a8272183cb41314d3"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC6054603.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "8aba3a508d32de2fcaef5dddd6cd3004dfe2df59"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Annotations/PMC6056931.nxml.gz.xml.ELIZABETH_MAYLA.xml",
+    "sha": "aaa006811f95d7d4b91c8ec2ebb97ba4c131b0bb"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC1247630.nxml.gz.txt",
+    "sha": "585d398322ae32a323421316416f8c5e762a7861"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC1474522.nxml.gz.txt",
+    "sha": "71a754894d75fdffd52ca19c3abcc07c800755d5"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC1533075.nxml.gz.txt",
+    "sha": "6d4ea48d36b90c820988ed76d92c8f708639101b"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC1626394.nxml.gz.txt",
+    "sha": "76b2a6ed4ddcb4f9ec00bffdbeee4b381b087f3b"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC2009866.nxml.gz.txt",
+    "sha": "b27ab8db1f3ea78cb4aabb1d9606f56c9db9404f"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC2265032.nxml.gz.txt",
+    "sha": "ad8869d58d4d17f3334b4c24b4c394f1d5a3c339"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC2396486.nxml.gz.txt",
+    "sha": "ad6a810f8f259182600d254ab86b543b6899b804"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC2516588.nxml.gz.txt",
+    "sha": "850fa768bcae88c57a0116e232c2e44cdb0e33c1"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC2672462.nxml.gz.txt",
+    "sha": "5614fbe7d0c77fb54ef58f94f640347dbc9ee0b3"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC2874300.nxml.gz.txt",
+    "sha": "795bbfb57f481eebc3dcae1d589ff240ad60d9ec"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC2885310.nxml.gz.txt",
+    "sha": "d14866898280e0cb0ed18da715571db8d0ad0e50"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC2889879.nxml.gz.txt",
+    "sha": "2abe11a4dcffd5fccbe5aa3ec0209acc6d8aef78"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC2898025.nxml.gz.txt",
+    "sha": "b40ae418802ecde15f3dae565a0b26708f855878"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC2999828.nxml.gz.txt",
+    "sha": "7606faf1fbc1116d4040c18235a84d2951bb8a36"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3205727.nxml.gz.txt",
+    "sha": "c48ae1def06be739bb685627d7b5ab7c56300a9e"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3272870.nxml.gz.txt",
+    "sha": "ae0ad5ff89c330da6579609ec54a7b6c464ca072"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3279448.nxml.gz.txt",
+    "sha": "da7da6ac5fb734fa20c330e6c3716a55dcd41f07"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3313761.nxml.gz.txt",
+    "sha": "f5df1a8a20664c776eb8f98b918851f7e28b1623"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3342123.nxml.gz.txt",
+    "sha": "bf70dcf1c98980025e2d19c0a9554bb2afc72c8c"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3348565.nxml.gz.txt",
+    "sha": "c762c89dcd09f57cf30f2cb3473a8657769aec24"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3373750.nxml.gz.txt",
+    "sha": "f26f74dd39287c163286b41a793bab4963feb202"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3400371.nxml.gz.txt",
+    "sha": "6cb430d8b59e3df146897fed78d2fa038e3f31ad"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3427250.nxml.gz.txt",
+    "sha": "14bc21fe005b1623a8e94bef260081280a29683f"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3513049.nxml.gz.txt",
+    "sha": "d0355c4f775092c249fac243434cf02449bc148f"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3679768.nxml.gz.txt",
+    "sha": "bdd784a566670b8b559b6de9ef5d7238ffd659ff"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3800883.nxml.gz.txt",
+    "sha": "454be6e1bcd15a53c044e81d1cf25a7e136e9fc2"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3914197.nxml.gz.txt",
+    "sha": "6d2fe6dcd8bfb9e150a0e8cf6794227be76d3cb1"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3915248.nxml.gz.txt",
+    "sha": "9f015b1e455ba9fcb1e671684c7420c4a15cb614"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC3933411.nxml.gz.txt",
+    "sha": "eebedba8a17a812be80bc7be7d04ce716d020b65"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4122855.nxml.gz.txt",
+    "sha": "5fe66c8a11b4f4f9a7d93ea964cdde7d1ef62233"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4304064.nxml.gz.txt",
+    "sha": "8e3bc13c687e61981305f96350be47d640cf5695"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4311629.nxml.gz.txt",
+    "sha": "912e06e1f132f849abd9c45ca5342515d0280882"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4352710.nxml.gz.txt",
+    "sha": "d7b776853f7de37ba22c28bd73109fd4f2587f88"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4377896.nxml.gz.txt",
+    "sha": "39247fd56f20c301a5dc8cc66126143ac35e23fb"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4428817.nxml.gz.txt",
+    "sha": "ba4020ca20eb2ab48b562a2b8b8d6483c09d74ae"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4500436.nxml.gz.txt",
+    "sha": "6b9abfd47a1d3b4aa8309d33b9021c2524c8989c"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4564405.nxml.gz.txt",
+    "sha": "42253d694c28684715269a09cfaac35af7ea3e3c"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4653409.nxml.gz.txt",
+    "sha": "579677eaa55c20d2a39fe969add2016fd8b9e899"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4653418.nxml.gz.txt",
+    "sha": "ae6a2508f1d000f12a923559154cf45981fc7268"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4683322.nxml.gz.txt",
+    "sha": "159da1d5aba53d3d116aab02dab7c12b797d333a"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4859539.nxml.gz.txt",
+    "sha": "fb2b7487f6c6c990665a6cd50ecf5e2a41cdc299"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4897523.nxml.gz.txt",
+    "sha": "e28baa61a8079f68ff07b8aeb5d02556ccce0e7c"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4954778.nxml.gz.txt",
+    "sha": "910d128332a197487e4a2467a82ad48831973a35"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC4992225.nxml.gz.txt",
+    "sha": "3780d72f0b7babb9e2d010459be3c2fc98ebc6c6"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC5030620.nxml.gz.txt",
+    "sha": "a682d284bc518a7616a1d28c9b14369ad7c34a8d"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC5143410.nxml.gz.txt",
+    "sha": "97d5e0b969c439f0f8a2e6aabb7a8287aeb19d40"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC5187359.nxml.gz.txt",
+    "sha": "6906affdd8e207f3c21e155340eb785510b1ac7e"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC5273824.nxml.gz.txt",
+    "sha": "2a16ec5eec59e7b135c9e6b0139dc8259923cfef"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC5501061.nxml.gz.txt",
+    "sha": "eb17974bb811531c20be93f95e0b58d3f57d9a94"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC5540678.nxml.gz.txt",
+    "sha": "273506a2ce40aebd28381d5f44e3b25cfcc59f4a"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC5685050.nxml.gz.txt",
+    "sha": "756fa1fbc69e5ded9ff5ecb3f17b9ffc76547f3c"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC5812027.nxml.gz.txt",
+    "sha": "d0c609e237310c3006e8ad02b95d17c4a75c197f"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC6000839.nxml.gz.txt",
+    "sha": "ecb04390ed3629176cc2b88eadc6fca0fa9b7d26"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC6011374.nxml.gz.txt",
+    "sha": "628e88caacf4c56057843dd8d9e72cd8af956d15"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC6022422.nxml.gz.txt",
+    "sha": "dc8f4d21094429b454b9a48cf1641a589b09b78b"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC6029118.nxml.gz.txt",
+    "sha": "6adfd0fa49c82a8845d4f84e68fd33301f47d4ae"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC6033232.nxml.gz.txt",
+    "sha": "9c3db76045471ac77e4099c7bcbe67cc89d8b62e"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC6039335.nxml.gz.txt",
+    "sha": "e6b01626d33fc0e64c1b8d34994c24d8335ea2c5"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC6054603.nxml.gz.txt",
+    "sha": "1769474e9c68c941b08a2c440f531eef5da4e8e7"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Articles/PMC6056931.nxml.gz.txt",
+    "sha": "33359b7386fc9ae6bb3057ba18162b8cc537c470"
+  },
+  {
+    "path": "0_Gold_Standard_Annotation/Ontologies/Ontology_Of_Ignorance.owl",
+    "sha": "536e62ac6ad0b6e2642206c1d69e2c711001a652"
+  }
+]
