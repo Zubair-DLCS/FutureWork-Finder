@@ -1,0 +1,26 @@
+name: SciBERT live inference
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['futurework/scibert.*', 'requirements-scibert.txt', 'tests/live_scibert.py', '.github/workflows/scibert_smoke.yml']
+  push:
+    branches: [main]
+    paths: ['futurework/scibert.*', 'requirements-scibert.txt', 'tests/live_scibert.py', '.github/workflows/scibert_smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements.txt -r requirements-scibert.txt
+      - run: python -m futurework.scibert
+      - run: python -m pytest -q tests/live_scibert.py tests/test_scibert.py

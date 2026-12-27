@@ -1,12 +1,12 @@
 from pathlib import Path
-from . import MAX_PAPERS, llm, rules, hybrid
+from . import MAX_PAPERS, llm, rules, hybrid, scibert
 from .reader import read_paper
 
 
 def analyze(paths, mode="hybrid"):
     if not 1 <= len(paths) <= MAX_PAPERS:
         raise ValueError(f"Give between 1 and {MAX_PAPERS} papers.")
-    engines = {"rules": rules.extract, "llm": llm.extract}
+    engines = {"scibert": scibert.extract, "rules": rules.extract, "llm": llm.extract}
     if mode not in (*engines, "hybrid", "hybrid-llm"):
         raise ValueError("Unknown extraction method")
     results = []

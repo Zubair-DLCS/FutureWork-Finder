@@ -19,6 +19,7 @@ or extraction method clears the current results. Web reports stay in the session
 ## Use
     python main.py paper1.pdf paper2.pdf          # hybrid offline
     python main.py paper1.pdf --mode hybrid-llm  # contextual review with Ollama
+    python main.py paper1.pdf --mode scibert     # optional local transformer
     python main.py paper1.pdf --mode rules       # original rules baseline
     python main.py paper1.pdf --mode llm         # legacy free-text output
     python -m streamlit run app.py                # web interface
@@ -45,6 +46,27 @@ queue stays separate from automatic findings, recurring themes and Markdown.
 The per-paper JSON includes it as `review_queue`. Scores rank passages and
 are not calibrated probabilities. Consult [the hybrid benchmark](benchmarks/HYBRID.md)
 before using the tool in a research workflow.
+
+## Optional SciBERT setup
+
+For the CPU version, run these commands from the project directory with Python 3.12.
+On Windows after the first launcher run, activate its environment with
+`.venv\Scripts\activate.bat` in Command Prompt before installing.
+
+```sh
+python -m pip install -r requirements.txt
+python -m pip install torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements-scibert.txt
+python -m futurework.scibert
+python -m pytest -q tests/live_scibert.py
+```
+
+Setup downloads about 442 MB of SciBERT files and verifies SHA-256 hashes.
+The default location is `~/.cache/fwf-scibert`. Set `FWF_SCIBERT_DIR` to change it.
+Restart the app and choose **SciBERT**. Inference runs locally on CPU and may take
+longer than Hybrid offline. Each selection preserves the original sentence and page.
+Scores are classifier outputs, not calibrated confidence estimates.
+See [sentence-level evaluation](benchmarks/SCIBERT.md) for limits.
 
 ## Setting up Ollama
 
