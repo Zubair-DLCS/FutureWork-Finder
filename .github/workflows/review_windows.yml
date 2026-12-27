@@ -1,0 +1,32 @@
+name: Windows blind review
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/human-corpus-v1]
+    paths: ['Review-Windows.cmd', '.github/workflows/review_windows.yml']
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m venv .venv
+      - run: Review-Windows.cmd prepare
+        shell: cmd
+      - name: Check blind sheets without publishing text
+        shell: pwsh
+        run: |
+          $a = @(Import-Csv private-review/A.csv)
+          $b = @(Import-Csv private-review/B.csv)
+          if ($a.Count -lt 12 -or $a.Count -ne $b.Count) { throw 'Invalid sample' }
+          if (Compare-Object $a.id $b.id) { throw 'Unpaired sample' }
+          if (($a + $b) | Where-Object { $_.label -or $_.reason -or !$_.sentence.StartsWith('Text | ') }) { throw 'Invalid review sheet' }
+          Write-Output "Verified $($a.Count) items per reviewer"
+      - run: .venv\Scripts\python.exe -m pytest -q tests/test_source_review.py
