@@ -1,0 +1,36 @@
+name: Full SciBERT CPU reference
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/scibert-gpu]
+    paths: ['.github/workflows/full_scibert.yml', 'benchmarks/full_scibert.py']
+permissions:
+  contents: read
+jobs:
+  reference:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [joint, bio, nlp]
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: bash benchmarks/scibert_setup.sh
+      - run: python -u -m benchmarks.full_scibert --device cpu --mode ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cpu-${{ matrix.mode }}
+          path: full-cpu/*.json
+      - uses: actions/upload-artifact@v4
+        if: matrix.mode == 'joint'
+        with:
+          name: joint-weights-cpu
+          path: full-cpu/joint.safetensors
+          compression-level: 0
+          retention-days: 7
