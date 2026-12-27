@@ -2,7 +2,6 @@
 import hashlib
 import json
 from pathlib import Path
-import re
 import unicodedata
 
 
@@ -16,25 +15,29 @@ def canonical(text):
 
 def build(fws, bio):
     # Reserve ACL, then biomedical test/dev/train, then EMNLP and NAACL.
-    # Entire papers are removed on cross-split overlap, including context.
-    parts, excluded, owners = {}, {}, {}
+    # Keep papers together. Remove overlapping segments before creating context.
+    parts, excluded, owners, papers = {}, {}, set(), set()
     def take(name, source, ids, limit=None):
         part = parts[name] = {}
-        excluded[name] = []
+        excluded[name] = dict(papers=[], rows=0)
         local = set()
         for k in ids:
             if limit is not None and len(part) >= limit:
                 break
-            rows = source[k]
-            keys = {canonical(r['text']) for _,_,r in rows} - {''}
-            if not keys or k in owners or keys.intersection(owners):
-                excluded[name].append(k)
+            if k in papers:
+                raise ValueError('Repeated paper across splits')
+            rows = [row for row in source[k] if (key := canonical(row[2]['text'])) and key not in owners]
+            excluded[name]['rows'] += len(source[k])-len(rows)
+            keys = {canonical(r['text']) for _,_,r in rows}
+            if not keys:
+                excluded[name]['papers'].append(k)
                 continue
             if any(y not in (0,1) for _,y,_ in rows):
                 raise ValueError('Invalid label')
             part[k] = rows
             local.update(keys)
-        owners.update(dict.fromkeys(local | set(part), name))
+        owners.update(local)
+        papers.update(part)
 
     take('nlp_test', fws, [k for k in fws if k.startswith('p')])
     ids = sorted(bio, key=lambda k: digest('align-v1:'+k))
@@ -43,7 +46,7 @@ def build(fws, bio):
     take('bio_train', bio, ids[:34])
     fit = [k for k in fws if k.startswith(('d','n'))]
     take('nlp_dev', fws, fit, 800)
-    take('nlp_train', fws, [k for k in fit if k not in parts['nlp_dev'] and k not in excluded['nlp_dev']])
+    take('nlp_train', fws, [k for k in fit if k not in parts['nlp_dev'] and k not in excluded['nlp_dev']['papers']])
     return parts, excluded
 
 

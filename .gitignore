@@ -18,3 +18,7 @@ output/
 /full-cuda/
 /pred-*.json
 /external_cpu.json
+
+/private-review/
+/reviewed-cuda/
+/source-audit/
