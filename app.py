@@ -17,8 +17,8 @@ st.title("FutureWork Finder")
 st.write("Find research directions proposed by the authors. Check each passage against its PDF page.")
 files = st.file_uploader(f"Choose up to {MAX_PAPERS} searchable PDFs", type="pdf",
                          accept_multiple_files=True)
-mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm"], horizontal=True,
-                format_func={"hybrid": "Hybrid offline", "hybrid-llm": "Hybrid + Ollama",
+mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm", "semantic"], horizontal=True,
+                format_func={"semantic": "Semantic + Ollama", "hybrid": "Hybrid offline", "hybrid-llm": "Hybrid + Ollama",
                              "scibert": "SciBERT", "context": "Context BERT",
                              "rules": "Legacy rules", "llm": "Legacy model"}.get)
 ready = True
@@ -29,7 +29,10 @@ if mode == "scibert":
 if mode.startswith("hybrid"):
     st.caption("Selects original passages using intent cues and a trained classifier. "
                "Hybrid + Ollama also reviews uncertain candidates with nearby text.")
-if mode in ("llm", "hybrid-llm"):
+if mode == "semantic":
+    st.warning("Experimental. Most selections were false positives in the pilot. Check the original page and read unselected text before drawing conclusions.")
+    st.text("Embedding model: " + os.getenv("FWF_EMBED_MODEL", "all-minilm"))
+if mode in ("llm", "hybrid-llm", "semantic"):
     host = urlsplit(os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")).hostname
     st.warning("Paper text will be sent to the configured model server.")
     st.text(f"Server: {host}  •  Model: {os.getenv('LLM_MODEL', 'llama3.1:8b')}")

@@ -13,21 +13,36 @@ HEADING = re.compile(
 BOUNDARY = re.compile(r'(?<!et al\.)(?<!e\.g\.)(?<!i\.e\.)(?<!Fig\.)(?<!Eq\.)(?<!Dr\.)(?<=[.?!])\s+(?=[A-Z(\["“•])')
 
 
-def read_paper(path):
+def read_paper(path, *, paragraphs=False):
     records, section, buffer = [], "Front matter", []
     in_references = in_appendix = False
+
+    block_id = 0
 
     def flush():
         text = re.sub(r"(\w)-\n(?=[a-z])", r"\1", "\n".join(buffer))
         for s in BOUNDARY.split(" ".join(text.split())):
             if s:
                 records.append({"section": section, "page": number, "text": s})
+                if paragraphs:
+                    records[-1]['paragraph'] = block_id
         buffer.clear()
 
     with pymupdf.open(path) as doc:
         for number, page in enumerate(doc, 1):
             previous = ""
-            for raw in page.get_text().splitlines():
+            def lines():
+                nonlocal block_id
+                if not paragraphs:
+                    yield from page.get_text().splitlines()
+                    return
+                for block in page.get_text('blocks',sort=True):
+                    if block[6]!=0:
+                        continue
+                    block_id += 1
+                    yield from block[4].splitlines()
+                    flush()
+            for raw in lines():
                 before, previous = previous, raw.strip()
                 line = unicodedata.normalize("NFKC", raw).replace("\u00ad", "").strip()
                 match = HEADING.fullmatch(line)

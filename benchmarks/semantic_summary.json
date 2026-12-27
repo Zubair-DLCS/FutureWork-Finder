@@ -1,0 +1,291 @@
+{
+  "audit_run": 52123571467,
+  "pdf_run": 52123849456,
+  "models": [
+    [
+      "qwen2.5:1.5b",
+      "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b"
+    ],
+    [
+      "all-minilm:latest",
+      "1b226e2802dbb772b5fc32a58f103ca1804ef7501331012de126ab22f67475ef"
+    ]
+  ],
+  "original_pdfs": {
+    "p08-1054": {
+      "sentences": 271,
+      "verified_items": 52,
+      "page_matches": 52,
+      "review_queue": 15,
+      "labeled": 10,
+      "parsed_rows": 10,
+      "positives": 0,
+      "detected": 0,
+      "outside_labels": 44
+    },
+    "p05-1073": {
+      "sentences": 283,
+      "verified_items": 29,
+      "page_matches": 29,
+      "review_queue": 36,
+      "labeled": 2,
+      "parsed_rows": 0,
+      "positives": 0,
+      "detected": 0,
+      "outside_labels": 29
+    },
+    "p13-3009": {
+      "sentences": 269,
+      "verified_items": 21,
+      "page_matches": 21,
+      "review_queue": 7,
+      "labeled": 9,
+      "parsed_rows": 4,
+      "positives": 1,
+      "detected": 1,
+      "outside_labels": 18
+    },
+    "p13-3008": {
+      "sentences": 252,
+      "verified_items": 25,
+      "page_matches": 25,
+      "review_queue": 13,
+      "labeled": 6,
+      "parsed_rows": 4,
+      "positives": 0,
+      "detected": 0,
+      "outside_labels": 23
+    },
+    "p07-2023": {
+      "sentences": 154,
+      "verified_items": 27,
+      "page_matches": 27,
+      "review_queue": 13,
+      "labeled": 10,
+      "parsed_rows": 5,
+      "positives": 0,
+      "detected": 0,
+      "outside_labels": 22
+    }
+  },
+  "bio_test": {
+    "retrieval": {
+      "n": 2360,
+      "tp": 56,
+      "fp": 688,
+      "fn": 53,
+      "tn": 1563,
+      "precision": 7.53,
+      "recall": 51.38,
+      "f1": 13.13,
+      "accuracy": 68.6,
+      "papers": {
+        "n": 16,
+        "tp": 14,
+        "fp": 1,
+        "fn": 0,
+        "tn": 1,
+        "precision": 93.33,
+        "recall": 100,
+        "f1": 96.55,
+        "accuracy": 93.75
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        4.71,
+        10.12
+      ],
+      "recall_ci": [
+        43.37,
+        61.34
+      ],
+      "f1_ci": [
+        8.6,
+        16.83
+      ]
+    },
+    "sample_retrieval": {
+      "n": 754,
+      "tp": 14,
+      "fp": 138,
+      "fn": 19,
+      "tn": 583,
+      "precision": 9.21,
+      "recall": 42.42,
+      "f1": 15.14,
+      "accuracy": 79.18,
+      "papers": {
+        "n": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "precision": 100,
+        "recall": 100,
+        "f1": 100,
+        "accuracy": 100
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        6.25,
+        13.73
+      ],
+      "recall_ci": [
+        35,
+        75
+      ],
+      "f1_ci": [
+        11.54,
+        19.72
+      ]
+    },
+    "sample_verified": {
+      "n": 754,
+      "tp": 12,
+      "fp": 94,
+      "fn": 21,
+      "tn": 627,
+      "precision": 11.32,
+      "recall": 36.36,
+      "f1": 17.27,
+      "accuracy": 84.75,
+      "papers": {
+        "n": 3,
+        "tp": 3,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "precision": 100,
+        "recall": 100,
+        "f1": 100,
+        "accuracy": 100
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        5.71,
+        15.91
+      ],
+      "recall_ci": [
+        33.33,
+        50
+      ],
+      "f1_ci": [
+        10.26,
+        21.88
+      ]
+    }
+  },
+  "nlp_test": {
+    "retrieval": {
+      "n": 23205,
+      "tp": 2320,
+      "fp": 13940,
+      "fn": 149,
+      "tn": 6796,
+      "precision": 14.27,
+      "recall": 93.97,
+      "f1": 24.77,
+      "accuracy": 39.28,
+      "papers": {
+        "n": 3141,
+        "tp": 1390,
+        "fp": 1694,
+        "fn": 5,
+        "tn": 52,
+        "precision": 45.07,
+        "recall": 99.64,
+        "f1": 62.07,
+        "accuracy": 45.91
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        13.6,
+        14.99
+      ],
+      "recall_ci": [
+        92.95,
+        94.93
+      ],
+      "f1_ci": [
+        23.74,
+        25.87
+      ]
+    },
+    "sample_retrieval": {
+      "n": 420,
+      "tp": 54,
+      "fp": 257,
+      "fn": 3,
+      "tn": 106,
+      "precision": 17.36,
+      "recall": 94.74,
+      "f1": 29.35,
+      "accuracy": 38.1,
+      "papers": {
+        "n": 60,
+        "tp": 33,
+        "fp": 27,
+        "fn": 0,
+        "tn": 0,
+        "precision": 55,
+        "recall": 100,
+        "f1": 70.97,
+        "accuracy": 55
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        12.81,
+        22.68
+      ],
+      "recall_ci": [
+        88.46,
+        100
+      ],
+      "f1_ci": [
+        22.46,
+        36.68
+      ]
+    },
+    "sample_verified": {
+      "n": 420,
+      "tp": 38,
+      "fp": 161,
+      "fn": 19,
+      "tn": 202,
+      "precision": 19.1,
+      "recall": 66.67,
+      "f1": 29.69,
+      "accuracy": 57.14,
+      "papers": {
+        "n": 60,
+        "tp": 32,
+        "fp": 26,
+        "fn": 1,
+        "tn": 1,
+        "precision": 55.17,
+        "recall": 96.97,
+        "f1": 70.33,
+        "accuracy": 55
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        13.76,
+        25.41
+      ],
+      "recall_ci": [
+        57.14,
+        77.08
+      ],
+      "f1_ci": [
+        22.64,
+        37.45
+      ]
+    }
+  }
+}
