@@ -88,6 +88,12 @@ The model runs locally. It returns the target sentence with its page and section
 Review the [cross-domain results and limitations](benchmarks/CONTEXT.md) before use.
 GitHub Actions artifacts expire. The training workflow can regenerate a local model.
 
+## Human review and source benchmarks
+
+See the [review protocol and measured baselines](benchmarks/HUMAN_REVIEW.md).
+On Windows, run `Review-Windows.cmd` to prepare local, blinded reviewer sheets.
+The source labels have different definitions. Keep the review files private.
+
 ## Full-sized SciBERT experiment
 
 See the [two-domain pilot](benchmarks/FULL_SCIBERT.md) for a GPU notebook,
@@ -168,3 +174,4 @@ extraction, exact quotes, source locations and recurrence. It does not send
 personal PDFs or contact Crossref. The separate Live Ollama workflow runs
 these checks with a local Ollama container on an Ubuntu GitHub Actions runner.
 It also checks live selection of a source ID by the hybrid reviewer. The standard test suite does not require a running model.
+

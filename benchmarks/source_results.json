@@ -1,0 +1,220 @@
+{
+  "run": 52103644717,
+  "counts": {
+    "nlp_test": {
+      "papers": 3141,
+      "n": 23205,
+      "positives": 2469,
+      "negatives": 20736
+    },
+    "bio_test": {
+      "papers": 16,
+      "n": 2360,
+      "positives": 109,
+      "negatives": 2251
+    },
+    "bio_dev": {
+      "papers": 10,
+      "n": 1328,
+      "positives": 39,
+      "negatives": 1289
+    },
+    "bio_train": {
+      "papers": 34,
+      "n": 4165,
+      "positives": 274,
+      "negatives": 3891
+    },
+    "nlp_dev": {
+      "papers": 800,
+      "n": 5829,
+      "positives": 900,
+      "negatives": 4929
+    },
+    "nlp_train": {
+      "papers": 5072,
+      "n": 35851,
+      "positives": 5635,
+      "negatives": 30216
+    }
+  },
+  "excluded": {
+    "nlp_test": {
+      "papers": [],
+      "rows": 0
+    },
+    "bio_test": {
+      "papers": [],
+      "rows": 0
+    },
+    "bio_dev": {
+      "papers": [],
+      "rows": 85
+    },
+    "bio_train": {
+      "papers": [],
+      "rows": 346
+    },
+    "nlp_dev": {
+      "papers": [],
+      "rows": 0
+    },
+    "nlp_train": {
+      "papers": [],
+      "rows": 11
+    }
+  },
+  "index_sha256": "a4d81923d2d8419d2cde26709d73aeda82f611277d0cb1f361c1f1b0ff5d8230",
+  "baseline": {
+    "nlp": {
+      "cutoff": 0.42,
+      "nlp": {
+        "n": 23205,
+        "tp": 1546,
+        "fp": 799,
+        "fn": 923,
+        "tn": 19937,
+        "precision": 65.93,
+        "recall": 62.62,
+        "f1": 64.23,
+        "accuracy": 92.58,
+        "papers": {
+          "n": 3141,
+          "tp": 1140,
+          "fp": 332,
+          "fn": 255,
+          "tn": 1414,
+          "precision": 77.45,
+          "recall": 81.72,
+          "f1": 79.53,
+          "accuracy": 81.31
+        },
+        "unverified": 0,
+        "errors": 0,
+        "precision_ci": [
+          63.66,
+          68.16
+        ],
+        "recall_ci": [
+          60.49,
+          64.83
+        ],
+        "f1_ci": [
+          62.42,
+          66.02
+        ]
+      },
+      "bio": {
+        "n": 2360,
+        "tp": 15,
+        "fp": 25,
+        "fn": 94,
+        "tn": 2226,
+        "precision": 37.5,
+        "recall": 13.76,
+        "f1": 20.13,
+        "accuracy": 94.96,
+        "papers": {
+          "n": 16,
+          "tp": 9,
+          "fp": 0,
+          "fn": 5,
+          "tn": 2,
+          "precision": 100,
+          "recall": 64.29,
+          "f1": 78.26,
+          "accuracy": 68.75
+        },
+        "unverified": 0,
+        "errors": 0,
+        "precision_ci": [
+          26.32,
+          69.23
+        ],
+        "recall_ci": [
+          5.3,
+          22.3
+        ],
+        "f1_ci": [
+          8.92,
+          29.01
+        ]
+      }
+    },
+    "bio": {
+      "cutoff": 0.16,
+      "nlp": {
+        "n": 23205,
+        "tp": 827,
+        "fp": 1626,
+        "fn": 1642,
+        "tn": 19110,
+        "precision": 33.71,
+        "recall": 33.5,
+        "f1": 33.6,
+        "accuracy": 85.92,
+        "papers": {
+          "n": 3141,
+          "tp": 951,
+          "fp": 617,
+          "fn": 444,
+          "tn": 1129,
+          "precision": 60.65,
+          "recall": 68.17,
+          "f1": 64.19,
+          "accuracy": 66.22
+        },
+        "unverified": 0,
+        "errors": 0,
+        "precision_ci": [
+          31.81,
+          35.78
+        ],
+        "recall_ci": [
+          31.63,
+          35.47
+        ],
+        "f1_ci": [
+          31.94,
+          35.29
+        ]
+      },
+      "bio": {
+        "n": 2360,
+        "tp": 46,
+        "fp": 25,
+        "fn": 63,
+        "tn": 2226,
+        "precision": 64.79,
+        "recall": 42.2,
+        "f1": 51.11,
+        "accuracy": 96.27,
+        "papers": {
+          "n": 16,
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2,
+          "precision": 100,
+          "recall": 100,
+          "f1": 100,
+          "accuracy": 100
+        },
+        "unverified": 0,
+        "errors": 0,
+        "precision_ci": [
+          53.19,
+          73.49
+        ],
+        "recall_ci": [
+          25.68,
+          60.24
+        ],
+        "f1_ci": [
+          35.71,
+          63.41
+        ]
+      }
+    }
+  }
+}
