@@ -14,3 +14,7 @@ output/
 /context-model.zip
 /ignorance/
 /context_results.json
+/full-cpu/
+/full-cuda/
+/pred-*.json
+/external_cpu.json
