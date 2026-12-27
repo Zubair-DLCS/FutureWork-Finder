@@ -2,7 +2,44 @@
 
 [CPU reference](https://github.com/Zubair-DLCS/FutureWork-Finder/actions/runs/52064395108) · [Frozen code](https://github.com/Zubair-DLCS/FutureWork-Finder/tree/8ba8fd5971431524e588355c571893999ee7138c)
 
-**CPU results only.** The joint model passed both point targets in the small NLP sample
+## Colab GPU results
+
+**Neither field met 90% precision and 85% recall in the original-label evaluation.**
+The joint model used 176 AI-labeled examples (26 positive) from 68 papers. Validation
+on 47 examples (8 positive) selected epoch 3 and threshold 0.84. The threshold
+was frozen before testing. The original labels differ across fields. Biomedical
+counts measure projected cues. All 16 biomedical test papers also appear in the pilot.
+This evaluation excludes fit and development papers but does not provide an independent
+replication of the pilot. No field had a second consistently human-labeled test set in this run.
+
+| Original labels | Papers | Units | TP | FP | FN | TN | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| NLP sentences | 3,097 | 22,930 | 1,619 | 1,107 | 823 | 19,381 | 59.39% | 66.30% | 62.65% |
+| Biomedical segments | 16 | 2,360 | 17 | 4 | 92 | 2,247 | 80.95% | 15.60% | 26.15% |
+
+Paper bootstrap 95% intervals for precision, recall and F1 were 57.07–61.75%,
+64.22–68.55% and 60.67–64.53% in NLP and 62.50–100%, 7.27–28.57% and
+13.01–43.14% in biomedicine. Both evaluations reported zero errors.
+
+### GPU pilot on enriched AI annotations
+
+| Train → test | Epoch | Cutoff | TP | FP | FN | TN | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Joint → NLP | 3 | 0.84 | 7 | 0 | 4 | 27 | 100% | 63.64% | 77.78% |
+| Joint → biomedical | 3 | 0.84 | 6 | 0 | 5 | 35 | 100% | 54.55% | 70.59% |
+| Biomedical → NLP | 3 | 0.08 | 11 | 5 | 0 | 22 | 68.75% | 100% | 81.48% |
+| NLP → biomedical | 2 | 0.51 | 5 | 0 | 6 | 35 | 100% | 45.45% | 62.50% |
+
+[Executed notebook](https://github.com/Zubair-DLCS/FutureWork-Finder/blob/878cbeadc9b622520a2b60156fa50d2fc73007f4/benchmarks/SciBERT_GPU.ipynb)
+pinned training commit `6414126d24399148b23723d4b93d34143462b6cb`.
+All three fits trained 109,329,409 parameters on a Tesla T4 using PyTorch 2.7.1+cu126.
+The 437,356,852-byte archive passed ZIP checks in Colab. The joint checkpoint matched
+the training report SHA-256 `ed49af54e0895fa477e64619309561f00d3fabaf76122a135564e7255a291e03`.
+The weights are not distributed with this report.
+
+## CPU reference
+
+ The joint model passed both point targets in the small NLP sample
 and missed biomedical recall. Neither single-source model met both targets on its unseen field.
 [Development history and test counts](full_cpu.json) · [Larger audit](https://github.com/Zubair-DLCS/FutureWork-Finder/actions/runs/52065032027)
 
@@ -19,7 +56,7 @@ The 100% precision estimates above rely on as few as one prediction. A paper boo
 cannot produce new false positives when the sample has none. In this case its degenerate
 precision interval is uninformative.
 
-## Larger audit with original labels
+### Larger CPU audit with original labels
 
 [Audit counts and intervals](external_cpu.json). The joint CPU checkpoint used cutoff
 0.20 throughout. Neither field met either target. Different label definitions,
