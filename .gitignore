@@ -9,3 +9,8 @@ output/
 /mc.json
 /scibert.json
 /scibert_results.json
+/tiny/
+/context-model/
+/context-model.zip
+/ignorance/
+/context_results.json

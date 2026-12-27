@@ -95,3 +95,36 @@ def extract(records):
     return [dict(quote=r['text'], direction=r['text'], page=r['page'], section=r['section'],
                  score=float(s), confidence='Context BERT candidate')
             for r,s in zip(records, scores, strict=True) if s >= cutoff]
+
+
+def install(archive):
+    """Install only the known, checksum-verified files in the model artifact."""
+    import json
+    import zipfile
+    from tempfile import TemporaryDirectory
+
+    report = Path(__file__).resolve().parents[1]/'benchmarks'/'context_results.json'
+    expected = json.loads(report.read_text())['sha256']
+    names = {'config.json', 'model.safetensors', 'vocab.txt', 'threshold.txt', 'head.safetensors'}
+    if set(expected) != names:
+        raise ValueError('Invalid context model manifest')
+    with TemporaryDirectory(dir=DIRECTORY.parent) as tmp, zipfile.ZipFile(archive) as z:
+        for name in names:
+            if z.getinfo(name).file_size > 20_000_000:
+                raise ValueError('Unexpected artifact size')
+            data = z.read(name)
+            if hashlib.sha256(data).hexdigest() != expected[name]:
+                raise ValueError(f'Unexpected checkpoint file {name}')
+            (Path(tmp)/name).write_bytes(data)
+        DIRECTORY.mkdir(exist_ok=True)
+        for name in names:
+            (Path(tmp)/name).replace(DIRECTORY/name)
+    runtime.cache_clear()
+
+
+if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description='Install the verified context-model.zip artifact')
+    parser.add_argument('archive', type=Path)
+    install(parser.parse_args().archive)
+    print('Installed context model in', DIRECTORY)

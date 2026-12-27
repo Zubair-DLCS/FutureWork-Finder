@@ -17,10 +17,13 @@ st.title("FutureWork Finder")
 st.write("Find research directions proposed by the authors. Check each passage against its PDF page.")
 files = st.file_uploader(f"Choose up to {MAX_PAPERS} searchable PDFs", type="pdf",
                          accept_multiple_files=True)
-mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "rules", "llm"], horizontal=True,
+mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm"], horizontal=True,
                 format_func={"hybrid": "Hybrid offline", "hybrid-llm": "Hybrid + Ollama",
-                             "scibert": "SciBERT", "rules": "Legacy rules", "llm": "Legacy model"}.get)
+                             "scibert": "SciBERT", "context": "Context BERT",
+                             "rules": "Legacy rules", "llm": "Legacy model"}.get)
 ready = True
+if mode == "context":
+    st.caption("Uses a related sentence from the same section when available. Requires the optional context model from README.md.")
 if mode == "scibert":
     st.caption("Local sentence classifier. Requires the optional SciBERT setup in README.md. Check each quote against the PDF.")
 if mode.startswith("hybrid"):

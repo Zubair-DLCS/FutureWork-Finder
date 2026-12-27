@@ -1,0 +1,273 @@
+{
+  "train_rows": 43229,
+  "train_positive": 5684,
+  "train_groups": 5960,
+  "parameters": 4369665,
+  "history": [
+    {
+      "epoch": 1,
+      "repeat_negatives": 0,
+      "dev_f1": 0.7869249394673123,
+      "precision": 0.8643617021276596,
+      "recall": 0.7222222222222222,
+      "threshold": 0.47
+    },
+    {
+      "epoch": 2,
+      "repeat_negatives": 1894,
+      "dev_f1": 0.7968127490039841,
+      "precision": 0.8168028004667445,
+      "recall": 0.7777777777777778,
+      "threshold": 0.18
+    },
+    {
+      "epoch": 3,
+      "repeat_negatives": 1894,
+      "dev_f1": 0.7893805309734514,
+      "precision": 0.8415094339622642,
+      "recall": 0.7433333333333333,
+      "threshold": 0.33
+    },
+    {
+      "epoch": 4,
+      "repeat_negatives": 1894,
+      "dev_f1": 0.7995283018867924,
+      "precision": 0.8517587939698492,
+      "recall": 0.7533333333333333,
+      "threshold": 0.49
+    }
+  ],
+  "epoch": 4,
+  "citation_groups": 899,
+  "citation_rows": 7461,
+  "citation_positive": 64,
+  "dev": {
+    "context": {
+      "n": 5829,
+      "tp": 678,
+      "fp": 118,
+      "fn": 222,
+      "tn": 4811,
+      "precision": 85.18,
+      "recall": 75.33,
+      "f1": 79.95,
+      "accuracy": 94.17,
+      "papers": {
+        "n": 800,
+        "tp": 434,
+        "fp": 27,
+        "fn": 44,
+        "tn": 295,
+        "precision": 94.14,
+        "recall": 90.79,
+        "f1": 92.44,
+        "accuracy": 91.12
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        82.63,
+        87.9
+      ],
+      "recall_ci": [
+        72.07,
+        78.72
+      ],
+      "f1_ci": [
+        77.71,
+        82.39
+      ]
+    },
+    "rules": {
+      "n": 5829,
+      "tp": 391,
+      "fp": 71,
+      "fn": 509,
+      "tn": 4858,
+      "precision": 84.63,
+      "recall": 43.44,
+      "f1": 57.42,
+      "accuracy": 90.05,
+      "papers": {
+        "n": 800,
+        "tp": 354,
+        "fp": 9,
+        "fn": 124,
+        "tn": 313,
+        "precision": 97.52,
+        "recall": 74.06,
+        "f1": 84.19,
+        "accuracy": 83.38
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        78.42,
+        90.6
+      ],
+      "recall_ci": [
+        40.04,
+        47.12
+      ],
+      "f1_ci": [
+        54.24,
+        60.45
+      ]
+    }
+  },
+  "acl": {
+    "context": {
+      "n": 23205,
+      "tp": 1595,
+      "fp": 834,
+      "fn": 874,
+      "tn": 19902,
+      "precision": 65.66,
+      "recall": 64.6,
+      "f1": 65.13,
+      "accuracy": 92.64,
+      "papers": {
+        "n": 3141,
+        "tp": 1165,
+        "fp": 342,
+        "fn": 230,
+        "tn": 1404,
+        "precision": 77.31,
+        "recall": 83.51,
+        "f1": 80.29,
+        "accuracy": 81.79
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        63.34,
+        67.76
+      ],
+      "recall_ci": [
+        62.52,
+        66.75
+      ],
+      "f1_ci": [
+        63.37,
+        66.8
+      ]
+    },
+    "rules": {
+      "n": 23205,
+      "tp": 925,
+      "fp": 407,
+      "fn": 1544,
+      "tn": 20329,
+      "precision": 69.44,
+      "recall": 37.46,
+      "f1": 48.67,
+      "accuracy": 91.59,
+      "papers": {
+        "n": 3141,
+        "tp": 852,
+        "fp": 69,
+        "fn": 543,
+        "tn": 1677,
+        "precision": 92.51,
+        "recall": 61.08,
+        "f1": 73.58,
+        "accuracy": 80.52
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        63.76,
+        75.45
+      ],
+      "recall_ci": [
+        35.56,
+        39.64
+      ],
+      "f1_ci": [
+        46.48,
+        51.03
+      ]
+    }
+  },
+  "biomedical": {
+    "context": {
+      "n": 8284,
+      "tp": 41,
+      "fp": 78,
+      "fn": 381,
+      "tn": 7784,
+      "precision": 34.45,
+      "recall": 9.72,
+      "f1": 15.16,
+      "accuracy": 94.46,
+      "papers": {
+        "n": 60,
+        "tp": 30,
+        "fp": 2,
+        "fn": 21,
+        "tn": 7,
+        "precision": 93.75,
+        "recall": 58.82,
+        "f1": 72.29,
+        "accuracy": 61.67
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        19.73,
+        56
+      ],
+      "recall_ci": [
+        5.72,
+        15.95
+      ],
+      "f1_ci": [
+        9.36,
+        23.04
+      ]
+    },
+    "rules": {
+      "n": 8284,
+      "tp": 33,
+      "fp": 2,
+      "fn": 389,
+      "tn": 7860,
+      "precision": 94.29,
+      "recall": 7.82,
+      "f1": 14.44,
+      "accuracy": 95.28,
+      "papers": {
+        "n": 60,
+        "tp": 18,
+        "fp": 0,
+        "fn": 33,
+        "tn": 9,
+        "precision": 100,
+        "recall": 35.29,
+        "f1": 52.17,
+        "accuracy": 45
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        84.62,
+        100
+      ],
+      "recall_ci": [
+        4.12,
+        12.43
+      ],
+      "f1_ci": [
+        7.89,
+        21.96
+      ]
+    }
+  },
+  "sha256": {
+    "threshold.txt": "6fef2f7f2c1f9cefeccbf2e2d35740d7f3bbd64e0d907b1b8c46b717f5ef0b3c",
+    "head.safetensors": "5ba91606603b86603fe1c56b268935688198c58874642f8148e6a96677cfb4b0",
+    "config.json": "4c141fc798d2fe36d7623c1fb07b8160992ad8362f49b7a7514273be880d143e",
+    "model.safetensors": "634120c4476747cbd34872855a34ee332344c445d7d03bf3362bb32f1c1d2ace",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  }
+}

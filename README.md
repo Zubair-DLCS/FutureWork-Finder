@@ -20,6 +20,7 @@ or extraction method clears the current results. Web reports stay in the session
     python main.py paper1.pdf paper2.pdf          # hybrid offline
     python main.py paper1.pdf --mode hybrid-llm  # contextual review with Ollama
     python main.py paper1.pdf --mode scibert     # optional local transformer
+    python main.py paper1.pdf --mode context     # fully fine-tuned context BERT
     python main.py paper1.pdf --mode rules       # original rules baseline
     python main.py paper1.pdf --mode llm         # legacy free-text output
     python -m streamlit run app.py                # web interface
@@ -67,6 +68,25 @@ Restart the app and choose **SciBERT**. Inference runs locally on CPU and may ta
 longer than Hybrid offline. Each selection preserves the original sentence and page.
 Scores are classifier outputs, not calibrated confidence estimates.
 See [sentence-level evaluation](benchmarks/SCIBERT.md) for limits.
+
+## Optional Context BERT setup
+
+Install the Python dependencies using the first three commands under SciBERT setup.
+Context BERT has its own checkpoint. Download the **context-model** ZIP from the
+[training run](https://github.com/Zubair-DLCS/FutureWork-Finder/actions/runs/52062091175)
+while signed in to GitHub. Place it in the project directory and run
+
+```sh
+python -m futurework.context context-model.zip
+python -m pytest -q tests/live_context.py
+```
+
+The installer verifies every file against the published hashes before installation.
+Restart Streamlit and choose **Context BERT**. It uses the section heading and a related
+sentence when available. The supporting sentence may be elsewhere in the section.
+The model runs locally. It returns the target sentence with its page and section.
+Review the [cross-domain results and limitations](benchmarks/CONTEXT.md) before use.
+GitHub Actions artifacts expire. The training workflow can regenerate a local model.
 
 ## Setting up Ollama
 
