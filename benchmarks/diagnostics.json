@@ -1,0 +1,11 @@
+{
+  "candidates": 7370,
+  "gold": 1581,
+  "missed_before_review": 75,
+  "ids_with_correct_selection": 720,
+  "candidate_tp": 1506,
+  "direct": 886,
+  "direct_tp": 826,
+  "missed_after_filter": 440,
+  "training_sentences": 44633
+}

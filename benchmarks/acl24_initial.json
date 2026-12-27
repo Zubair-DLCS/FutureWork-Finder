@@ -1,0 +1,125 @@
+{
+  "overlap_rows": 1,
+  "rules": {
+    "n": 549,
+    "tp": 30,
+    "fp": 13,
+    "fn": 32,
+    "tn": 474,
+    "precision": 69.77,
+    "recall": 48.39,
+    "f1": 57.14,
+    "accuracy": 91.8,
+    "papers": {
+      "n": 98,
+      "tp": 27,
+      "fp": 5,
+      "fn": 12,
+      "tn": 54,
+      "precision": 84.38,
+      "recall": 69.23,
+      "f1": 76.06,
+      "accuracy": 82.65
+    },
+    "unverified": 0,
+    "errors": 0,
+    "precision_ci": [
+      54.39,
+      88.1
+    ],
+    "recall_ci": [
+      32.93,
+      66.0
+    ],
+    "f1_ci": [
+      44.44,
+      70.48
+    ]
+  },
+  "hybrid": {
+    "n": 549,
+    "tp": 44,
+    "fp": 15,
+    "fn": 18,
+    "tn": 472,
+    "precision": 74.58,
+    "recall": 70.97,
+    "f1": 72.73,
+    "accuracy": 93.99,
+    "papers": {
+      "n": 98,
+      "tp": 34,
+      "fp": 9,
+      "fn": 5,
+      "tn": 50,
+      "precision": 79.07,
+      "recall": 87.18,
+      "f1": 82.93,
+      "accuracy": 85.71
+    },
+    "unverified": 0,
+    "errors": 0,
+    "precision_ci": [
+      63.64,
+      85.42
+    ],
+    "recall_ci": [
+      59.38,
+      84.0
+    ],
+    "f1_ci": [
+      64.15,
+      80.56
+    ]
+  },
+  "change": {
+    "f1_difference_pp": 15.58,
+    "ci": [
+      4.44,
+      25.88
+    ]
+  },
+  "context": {
+    "n": 549,
+    "tp": 37,
+    "fp": 125,
+    "fn": 25,
+    "tn": 362,
+    "precision": 22.84,
+    "recall": 59.68,
+    "f1": 33.04,
+    "accuracy": 72.68,
+    "papers": {
+      "n": 98,
+      "tp": 39,
+      "fp": 49,
+      "fn": 0,
+      "tn": 10,
+      "precision": 44.32,
+      "recall": 100.0,
+      "f1": 61.42,
+      "accuracy": 50.0
+    },
+    "unverified": 0,
+    "errors": 0,
+    "precision_ci": [
+      16.67,
+      29.21
+    ],
+    "recall_ci": [
+      44.07,
+      75.0
+    ],
+    "f1_ci": [
+      24.63,
+      40.77
+    ]
+  },
+  "context_change": {
+    "f1_difference_pp": -24.11,
+    "ci": [
+      -37.14,
+      -12.4
+    ]
+  }
+}

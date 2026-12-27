@@ -17,7 +17,7 @@ def paper(tmp_path):
 
 
 def test_rules(paper):
-    items = analyze([paper])[0]["items"]
+    items = analyze([paper], "rules")[0]["items"]
     assert [i["quote"] for i in items] == [SENTENCE]
 
 

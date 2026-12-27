@@ -9,7 +9,7 @@ Install Python 3.12 or 3.13. Download the repository ZIP, extract it and double-
 pip and starts the local browser interface. Internet access is needed for setup.
 Keep the window open while using the app. Press Ctrl+C to stop.
 
-Choose one to five searchable PDFs, select Offline rules and click Analyze papers.
+Choose one to five searchable PDFs, keep Hybrid offline selected and click Analyze papers.
 Download Markdown for reading or JSON for further analysis. Changing the files
 or extraction method clears the current results. Web reports stay in the session.
 
@@ -17,18 +17,48 @@ or extraction method clears the current results. Web reports stay in the session
     pip install -r requirements.txt
 
 ## Use
-    python main.py paper1.pdf paper2.pdf          # offline rules, no model needed
-    python main.py paper1.pdf --mode llm          # an LLM reads the whole paper
+    python main.py paper1.pdf paper2.pdf          # hybrid offline
+    python main.py paper1.pdf --mode hybrid-llm  # contextual review with Ollama
+    python main.py paper1.pdf --mode rules       # original rules baseline
+    python main.py paper1.pdf --mode llm         # legacy free-text output
     python -m streamlit run app.py                # web interface
 
 CLI reports are saved to `output/` as Markdown and JSON.
 
-## LLM mode
+## How the hybrid modes work
+
+Use **Hybrid offline** for routine screening. In the human-labeled paired test, adding Ollama found nine extra future-work sentences and added 79 false positives. Read the [benchmark report](benchmarks/HYBRID.md) before relying on these selections.
+
+**Hybrid offline** is the default. It applies a bundled sparse logistic regression
+classifier to English sentences. It combines learned weights, planned actions,
+time cues, prior sentences and section names. A heading alone cannot promote a
+sentence. No training, separate model download or API key is needed.
+
+**Hybrid + Ollama** keeps strong matches and sends uncertain candidates with
+nearby context to the configured server. The model selects sentence IDs from
+a constrained list. The software rejects unknown IDs or malformed replies.
+Quotations, page numbers and section names come directly from the reader.
+A selected sentence can still be a false positive. Check the original PDF.
+
+Expand **Other passages to check** for lower-ranked possibilities. This review
+queue stays separate from automatic findings, recurring themes and Markdown.
+The per-paper JSON includes it as `review_queue`. Scores rank passages and
+are not calibrated probabilities. Consult [the hybrid benchmark](benchmarks/HYBRID.md)
+before using the tool in a research workflow.
+
+## Setting up Ollama
+
+Install Ollama, run `ollama pull llama3.1:8b` and keep the service running.
+On Windows, open `Start-Windows.cmd`, select **Hybrid + Ollama** and verify
+the displayed server before consenting. Online publication search remains optional.
+Other providers must support JSON Schema response formats for hybrid review.
+
+## Model configuration
 The default is a local, free [Ollama](https://ollama.com) model: `ollama pull llama3.1:8b`.
 For any other OpenAI-compatible API, set `LLM_BASE_URL`, `LLM_MODEL` and `LLM_API_KEY`
 (a hosted API receives your paper's text).
 
-Model quotes must match a complete extracted sentence longer than 20 characters after whitespace normalization. Other quotes are marked `UNVERIFIED`. A match confirms the quotation only. Check the interpretation and attribution yourself. Offline high and medium labels indicate cue and section matches respectively.
+In the legacy model mode only, model quotes must match a complete extracted sentence longer than 20 characters after whitespace normalization. Other quotes are marked `UNVERIFIED`. A match confirms the quotation only. Check the interpretation and attribution yourself. Legacy rule labels high and medium labels indicate cue and section matches respectively.
 
 ## Limits
 - Scanned PDFs need OCR first. Tables, figures and equations are not interpreted.
@@ -89,4 +119,4 @@ PDFs to check the CLI, a negative control, Streamlit consent, two-paper
 extraction, exact quotes, source locations and recurrence. It does not send
 personal PDFs or contact Crossref. The separate Live Ollama workflow runs
 these checks with a local Ollama container on an Ubuntu GitHub Actions runner.
-The standard test suite does not require a running model.
+It also checks live selection of a source ID by the hybrid reviewer. The standard test suite does not require a running model.

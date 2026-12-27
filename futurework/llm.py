@@ -14,10 +14,17 @@ TEXT:
 """
 
 
-def ask(prompt):
+def ask(prompt, *, allowed_ids=None):
     base = os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")
     body = {"model": os.getenv("LLM_MODEL", "llama3.1:8b"), "temperature": 0,
             "messages": [{"role": "user", "content": prompt}]}
+    if allowed_ids is not None:
+        props = {k: {"type": "string", "enum": ["OTHER", "FUTURE"]} for k in allowed_ids}
+        schema = {"type": "object", "properties": props, "required": list(props),
+                  "additionalProperties": False}
+        body["response_format"] = {"type": "json_schema", "json_schema": {
+            "name": "sentence_selection", "strict": True, "schema": schema}}
+        body["max_tokens"] = 192
     headers = {"Content-Type": "application/json", "User-Agent": "futurework-finder"}
     if os.getenv("LLM_API_KEY"):
         headers["Authorization"] = "Bearer " + os.environ["LLM_API_KEY"]
