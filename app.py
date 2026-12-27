@@ -10,6 +10,7 @@ import streamlit as st
 
 from futurework import MAX_PAPERS
 from futurework.review import review
+from futurework.fetch import download
 from futurework.pipeline import analyze, to_markdown
 
 st.set_page_config(page_title="FutureWork Finder", page_icon="🔎")
@@ -17,6 +18,7 @@ st.title("FutureWork Finder")
 st.write("Find research directions proposed by the authors. Check each passage against its PDF page.")
 files = st.file_uploader(f"Choose up to {MAX_PAPERS} searchable PDFs", type="pdf",
                          accept_multiple_files=True)
+links = st.text_area("Or paste PDF links, one per line").split()
 mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm"], horizontal=True,
                 format_func={"hybrid": "Hybrid offline", "hybrid-llm": "Hybrid + Ollama",
                              "scibert": "SciBERT", "context": "Context BERT",
@@ -37,17 +39,17 @@ if mode in ("llm", "hybrid-llm"):
 else:
     st.caption("Runs on the machine hosting this app. No external model or API key required.")
 
-selection = (mode, [(f.name, hashlib.sha256(f.getbuffer()).hexdigest()) for f in files])
+selection = (mode, [(f.name, hashlib.sha256(f.getbuffer()).hexdigest()) for f in files], links)
 if st.session_state.get("selection") != selection:
     st.session_state.pop("results", None)
     st.session_state.pop("review", None)
     st.session_state.selection = selection
 
-if len(files) > MAX_PAPERS:
+if len(files) + len(links) > MAX_PAPERS:
     st.error(f"Please keep at most {MAX_PAPERS} papers.")
 elif len({digest for _, digest in selection[1]}) < len(files):
     st.error("Remove duplicate PDF files before comparing papers.")
-elif st.button("Analyze papers", type="primary", disabled=not files or not ready):
+elif st.button("Analyze papers", type="primary", disabled=not (files or links) or not ready):
     with tempfile.TemporaryDirectory() as folder, st.spinner("Reading papers…"):
         paths = []
         for i, f in enumerate(files, 1):
@@ -55,7 +57,16 @@ elif st.button("Analyze papers", type="primary", disabled=not files or not ready
             path.parent.mkdir()
             path.write_bytes(f.getbuffer())
             paths.append(path)
-        st.session_state.results = analyze(paths, mode)
+        failed = []
+        for i, link in enumerate(links, len(files) + 1):
+            target = Path(folder, str(i))
+            target.mkdir()
+            try:
+                paths.append(download(link, target))
+            except Exception as error:
+                failed.append({"paper": link, "items": [], "error": str(error)})
+        results = analyze(paths, mode) if paths else []
+        st.session_state.results = results + failed
         st.session_state.pop("review", None)
         st.session_state.batch = st.session_state.get("batch", 0) + 1
 
