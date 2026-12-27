@@ -88,6 +88,12 @@ The model runs locally. It returns the target sentence with its page and section
 Review the [cross-domain results and limitations](benchmarks/CONTEXT.md) before use.
 GitHub Actions artifacts expire. The training workflow can regenerate a local model.
 
+## Full-sized SciBERT experiment
+
+See the [two-domain pilot](benchmarks/FULL_SCIBERT.md) for a GPU notebook,
+the separate CPU reference and the labeling limitations. This is an experimental
+training pipeline. It does not replace the extractors in the app.
+
 ## Setting up Ollama
 
 Install Ollama, run `ollama pull llama3.1:8b` and keep the service running.
