@@ -30,7 +30,7 @@ def holdout(data):
     return compare(groups)
 
 
-def citation_transfer(path, data):
+def citation_groups(path, data):
     content = Path(path).read_bytes()
     assert hashlib.sha256(content).hexdigest() == "6355cc6badc6d15dd963e9b5e229fc9f4ed8a5c10f7a2ea2a02cf89f592e805e"
     seen = {norm(row["text"]) for rows in data.values() for _,_,row in rows}
@@ -54,7 +54,12 @@ def citation_transfer(path, data):
     for i,(key,y,text) in enumerate(examples.values()):
         if key not in excluded:
             groups[key].append((i,y,dict(text=text, page=1, section="Citation context")))
-    return dict(excluded=len(excluded), **compare(groups))
+    return groups, len(excluded)
+
+
+def citation_transfer(path, data):
+    groups, excluded = citation_groups(path, data)
+    return dict(excluded=excluded, **compare(groups))
 
 
 def audit(data, folder):
