@@ -27,6 +27,8 @@ CLI reports are saved to `output/` as Markdown and JSON.
 
 ## How the hybrid modes work
 
+Use **Hybrid offline** for routine screening. In the human-labeled paired test, adding Ollama found nine extra future-work sentences and added 79 false positives. Read the [benchmark report](benchmarks/HYBRID.md) before relying on these selections.
+
 **Hybrid offline** is the default. It applies a bundled sparse logistic regression
 classifier to English sentences. It combines learned weights, planned actions,
 time cues, prior sentences and section names. A heading alone cannot promote a

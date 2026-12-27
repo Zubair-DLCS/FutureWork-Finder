@@ -71,8 +71,8 @@ Exclude findings, generic expectations of impact, bare limitations and empty fut
 The keys of acl24_labels.json are the final numeric part of the article ID. Values are zero-based
 positive row indices. Other rows are negative.
 
-For fresh inference, see .github/workflows/acl24.yml and paired.yml. Each runs five shards
-with Ollama 0.12.3. Use the commands in the workflows with shard numbers 0 through 4.
+For fresh inference, see .github/workflows/acl24.yml and paired.yml. These run five and ten shards respectively
+with Ollama 0.12.3. Use the commands in the workflows with shard numbers 0 through 4 for ACL and 0 through 9 for FWS.
 Collect ACL_RESULT and HY_RESULT records by their key fields. Invalid model replies fail closed.
 Do not drop error IDs. Count all their positive rows as missed. The two prediction JSON files
 are used by the paired and ACL commands above. Run the workflows on the revisions linked
@@ -88,3 +88,18 @@ positive. A wrong sentence can still count as a correctly flagged ID. The separa
 counts IDs with at least one genuinely matched sentence. For original PDFs use the strict and
 containment definitions in the [baseline protocol](README.md). Only partially labeled passages
 are available for those PDFs, so full-text precision is unknown.
+
+## Additional locked sample
+
+After freezing the application, rank IDs 601 through 864 in the same ACL volume by the SHA-256
+digest of the full publication ID prefixed with fwf-locked: and take the first 50. Use the same
+section parser. Remove empty groups and any group sharing a normalized passage with FWS.
+The coding assistant reviewed passages before scoring, using excerpts for long passages and
+checking omitted text for future-oriented cues. These are provisional AI labels, not human ground truth.
+The sample tests the offline default only. Run the following command from the repository root.
+
+```bash
+python -m benchmarks.locked fws.csv acl24
+```
+
+The saved fingerprints allow checking whether the parser produced the same inputs.
