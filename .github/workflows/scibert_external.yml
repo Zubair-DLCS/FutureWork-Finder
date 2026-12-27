@@ -1,0 +1,62 @@
+name: Full SciBERT original-label audit
+on:
+  workflow_dispatch:
+    inputs:
+      training_run:
+        type: string
+        required: true
+        description: Full SciBERT CPU reference run ID
+  push:
+    branches: [feature/scibert-gpu]
+    paths: ['.github/workflows/scibert_external.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  predict:
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: bash benchmarks/scibert_setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.training_run || '52064395108' }}
+          name: joint-weights-cpu
+      - run: python -m benchmarks.full_external joint.safetensors ${{ matrix.index }} 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pred-${{ matrix.index }}
+          path: pred-*.json
+          retention-days: 1
+  summary:
+    needs: predict
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: bash benchmarks/scibert_setup.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pred-*
+          merge-multiple: true
+      - run: python -m benchmarks.full_external summary 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: external-results
+          path: external_cpu.json
