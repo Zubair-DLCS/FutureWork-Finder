@@ -22,3 +22,5 @@ output/
 /private-review/
 /reviewed-cuda/
 /source-audit/
+/assisted*/
+/FutureWork-Decisions*.json

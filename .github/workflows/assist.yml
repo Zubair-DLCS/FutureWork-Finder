@@ -1,0 +1,42 @@
+name: Assisted training audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/assisted-training]
+    paths: ['benchmarks/assist.py', 'tests/test_assist.py', '.github/workflows/assist.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -q -r requirements.txt scikit-learn==1.8.0
+      - run: python -m pytest -q tests/test_assist.py tests/test_source_review.py tests/test_full_scibert.py
+      - run: curl -fsSL --retry 4 https://raw.githubusercontent.com/xiangyi-njust/FWS/main/Dataset/Corpus_For_FWS_Recognition.csv -o fws.csv
+      - run: python -m benchmarks.assist
+      - name: Verify selected rows without printing excerpts
+        run: |
+          python - <<'PY'
+          import csv,hashlib,json,pathlib
+          root=pathlib.Path('assisted')
+          rows=json.loads((root/'suggestions.json').read_text())
+          assert len(rows)==40016 and len({r['uid'] for r in rows})==40016
+          with (root/'review.csv').open(encoding='utf-8-sig') as f:
+              compact=[r['id'][:10]+' '+' '.join(r['sentence'][7:].split()) for r in csv.DictReader(f)]
+          assert len(compact)==40
+          h=hashlib.sha256('\n'.join(compact).encode()).hexdigest()
+          print(h)
+          assert h=='7fba9897bbc50588e01465dc3ea2661c4d463f1b9f982a095348a7ad9c535cbd'
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: machine-suggestions
+          path: assisted/suggestions.json
+          if-no-files-found: error

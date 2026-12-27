@@ -88,6 +88,13 @@ The model runs locally. It returns the target sentence with its page and section
 Review the [cross-domain results and limitations](benchmarks/CONTEXT.md) before use.
 GitHub Actions artifacts expire. The training workflow can regenerate a local model.
 
+## Assisted training
+
+[Methods and evaluation](benchmarks/ASSISTED.md) · [GPU notebook](benchmarks/Assisted_GPU.ipynb)
+
+The experimental trainer uses out-of-fold predictions to select a small review queue.
+It excludes pending decisions and keeps both evaluation sets separate.
+
 ## Human review and source benchmarks
 
 See the [review protocol and measured baselines](benchmarks/HUMAN_REVIEW.md).
