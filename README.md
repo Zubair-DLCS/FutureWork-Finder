@@ -19,6 +19,7 @@ or extraction method clears the current results. Web reports stay in the session
 ## Use
     python main.py paper1.pdf paper2.pdf          # hybrid offline
     python main.py paper1.pdf --mode hybrid-llm  # contextual review with Ollama
+    python main.py paper1.pdf --mode semantic    # experimental, requires Ollama embeddings and chat
     python main.py paper1.pdf --mode scibert     # optional local transformer
     python main.py paper1.pdf --mode context     # fully fine-tuned context BERT
     python main.py paper1.pdf --mode rules       # original rules baseline
@@ -90,7 +91,7 @@ GitHub Actions artifacts expire. The training workflow can regenerate a local mo
 
 ## Semantic research intent
 
-Select **Semantic + Ollama** for meaning-based retrieval, nearby PDF context and source-only verification. See [setup and evaluation](benchmarks/SEMANTIC.md) before sending paper text to the configured server.
+The pilot had low precision. For manual exploration only, select **Semantic + Ollama** for meaning-based retrieval, nearby PDF context and source-only verification. See [setup and evaluation](benchmarks/SEMANTIC.md) before sending paper text to the configured server.
 
 ## Assisted training
 

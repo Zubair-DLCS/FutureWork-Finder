@@ -30,7 +30,7 @@ if mode.startswith("hybrid"):
     st.caption("Selects original passages using intent cues and a trained classifier. "
                "Hybrid + Ollama also reviews uncertain candidates with nearby text.")
 if mode == "semantic":
-    st.caption("Experimental. Search by meaning and intent, then verify each candidate in its PDF text block. Check the original page before citing.")
+    st.warning("Experimental. Most selections were false positives in the pilot. Check the original page and read unselected text before drawing conclusions.")
     st.text("Embedding model: " + os.getenv("FWF_EMBED_MODEL", "all-minilm"))
 if mode in ("llm", "hybrid-llm", "semantic"):
     host = urlsplit(os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")).hostname

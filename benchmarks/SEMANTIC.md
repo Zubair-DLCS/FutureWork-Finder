@@ -69,3 +69,44 @@ Biomedical labels mark projected cues and differ from NLP sentence labels.
 The sparse classifier predates these runs. Test-set independence has not been
 established for all components. Do not compare the pilot directly with full
 SciBERT results or pool the fields.
+
+## Results with all-minilm and Qwen2.5 1.5B
+
+**Keep this mode experimental.** The verifier rejected some non-proposals but
+retained many false positives. Neither sample met 90% precision and 85% recall.
+[Counts, model digests and paper-bootstrap intervals](semantic_summary.json)
+
+| Field | Stage | Units | TP | FP | FN | Precision | Recall | F1 |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| NLP | All candidates | 23,205 | 2,320 | 13,940 | 149 | 14.27% | 93.97% | 24.77% |
+| NLP | Sample candidates | 420 | 54 | 257 | 3 | 17.36% | 94.74% | 29.35% |
+| NLP | Sample after review | 420 | 38 | 161 | 19 | 19.10% | 66.67% | 29.69% |
+| Biomedical | All candidates | 2,360 | 56 | 688 | 53 | 7.53% | 51.38% | 13.13% |
+| Biomedical | Sample candidates | 754 | 14 | 138 | 19 | 9.21% | 42.42% | 15.14% |
+| Biomedical | Sample after review | 754 | 12 | 94 | 21 | 11.32% | 36.36% | 17.27% |
+
+In NLP, retrieval admitted 16,260 of 23,205 sentences. On the paired sample the
+verifier discarded 96 false positives and 16 true positives. In biomedicine,
+retrieval alone missed 53 of 109 positives. Even a perfect second stage could
+only reach 51.38% recall there without broadening retrieval. No extraction errors
+were recorded in the audit. The three biomedical papers in the verifier sample
+are too few for generalization.
+
+## PDF checks
+
+The generated smoke test selected the proposed Arabic-language experiment and
+left the completed English-language evaluation in the review queue.
+
+The [original PDF run](https://github.com/Zubair-DLCS/FutureWork-Finder/actions/runs/52123849456)
+used the first five ACL IDs in the source loader's deterministic hash order.
+Across 1,229 extracted sentences, all 154 selected items matched their source
+records and normalized page text. This measures provenance only. The verifier
+left 84 retrieved passages in the review queue. The dataset labeled only 37
+rows in these papers and only 23 matched a parsed sentence exactly after
+normalization. The one labeled positive was found, but 136 selected quotes
+were outside the labeled text. Full-paper precision cannot be estimated from
+these labels. Reproduce with `python -m benchmarks.semantic_pdf`.
+
+The next evaluation should compare the existing sparse filter with semantic
+retrieval on identical papers and use independently labeled complete paragraphs.
+Keep thresholds and prompts fixed after development and before a new test.
