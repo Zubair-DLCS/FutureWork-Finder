@@ -88,6 +88,10 @@ The model runs locally. It returns the target sentence with its page and section
 Review the [cross-domain results and limitations](benchmarks/CONTEXT.md) before use.
 GitHub Actions artifacts expire. The training workflow can regenerate a local model.
 
+## Semantic research intent
+
+Select **Semantic + Ollama** for meaning-based retrieval, nearby PDF context and source-only verification. See [setup and evaluation](benchmarks/SEMANTIC.md) before sending paper text to the configured server.
+
 ## Assisted training
 
 [Methods and evaluation](benchmarks/ASSISTED.md) · [GPU notebook](benchmarks/Assisted_GPU.ipynb)
