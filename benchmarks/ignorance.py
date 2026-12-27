@@ -1,5 +1,6 @@
 """Fetch the adjudicated Ignorance corpus, pinned by commit and Git blob."""
 import hashlib
+import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import requests
@@ -12,7 +13,7 @@ CACHE = Path('ignorance')
 
 def fetch(item):
     target = CACHE / Path(item['path']).name
-    for attempt in range(4):
+    for attempt in range(7):
         try:
             if target.exists():
                 data = target.read_bytes()
@@ -25,15 +26,16 @@ def fetch(item):
             target.write_bytes(data)
             return
         except requests.RequestException:
-            if attempt == 3:
+            if attempt == 6:
                 raise
+            time.sleep(min(30, 2**attempt))
 
 
 def download():
     import json
     CACHE.mkdir(exist_ok=True)
     files = json.loads(Path(__file__).with_name('ignorance_manifest.json').read_text())
-    with ThreadPoolExecutor(5) as pool:
+    with ThreadPoolExecutor(2) as pool:
         list(pool.map(fetch, files))
 
 

@@ -31,3 +31,26 @@ def test_gpu_required(monkeypatch):
     monkeypatch.setattr(torch.cuda,'is_available',lambda:False)
     with pytest.raises(RuntimeError, match='CUDA unavailable'):
         run('cuda','all')
+
+
+def test_transient_corpus_error_preserves_hash_checks(monkeypatch,tmp_path):
+    from benchmarks import ignorance
+    import hashlib
+    import requests
+    monkeypatch.setattr(ignorance,'CACHE',tmp_path)
+    replies = iter([503,200])
+    def get(*args,**kwargs):
+        response = requests.Response()
+        response.status_code = next(replies)
+        response._content = b'data'
+        return response
+    monkeypatch.setattr(requests,'get',get)
+    pauses = []
+    monkeypatch.setattr(ignorance.time,'sleep',pauses.append)
+    item = dict(path='corpus/test',sha=hashlib.sha1(b'blob 4\0data').hexdigest())
+    ignorance.fetch(item)
+    assert pauses == [1]
+    assert (tmp_path/'test').read_bytes() == b'data'
+    (tmp_path/'test').write_bytes(b'wrong')
+    with pytest.raises(ValueError):
+        ignorance.fetch(item)
