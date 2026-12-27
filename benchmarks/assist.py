@@ -73,6 +73,29 @@ def prepare(data, out):
 def decisions(path, rows, data):
     pending = {r['uid']:r for r in rows if r['review']}
     labels = {}
+    if path.suffix.lower()=='.json':
+        compact = {}
+        for uid,row in sorted(pending.items()):
+            text = next(r['text'] for i,_,r in data[row['domain']+'_train'][row['paper']] if i==row['row'])
+            if uid[:10] in compact:
+                raise ValueError('ID collision')
+            compact[uid[:10]] = ' '.join(text.split())
+        expected = digest('\n'.join(k+' '+v for k,v in compact.items()))
+        def unique(pairs):
+            if len(dict(pairs))!=len(pairs):
+                raise ValueError('Duplicate key')
+            return dict(pairs)
+        obj = json.loads(path.read_text(encoding='utf-8-sig'),object_pairs_hook=unique)
+        answers = obj['labels']
+        if obj['fingerprint']!=expected or answers.keys()!=compact.keys():
+            raise ValueError('Review queue mismatch')
+        repeated = {}
+        for uid in pending:
+            answer = answers[uid[:10]]
+            if answer not in ('0','1','U') or repeated.setdefault(compact[uid[:10]],answer)!=answer:
+                raise ValueError('Invalid or inconsistent decision')
+            labels[uid] = answer
+        return labels
     with path.open(encoding='utf-8-sig',newline='') as f:
         for line in csv.DictReader(f):
             uid = line['id']
