@@ -1,0 +1,116 @@
+{
+  "train_ids": 5062,
+  "train_rows": 35775,
+  "train_positive": 5620,
+  "excluded_ids": 10,
+  "epoch": 6,
+  "threshold": 0.67,
+  "development": {
+    "n": 5829,
+    "tp": 684,
+    "fp": 115,
+    "fn": 216,
+    "tn": 4814,
+    "precision": 85.61,
+    "recall": 76.0,
+    "f1": 80.52,
+    "accuracy": 94.32,
+    "papers": {
+      "n": 800,
+      "tp": 436,
+      "fp": 23,
+      "fn": 42,
+      "tn": 299,
+      "precision": 94.99,
+      "recall": 91.21,
+      "f1": 93.06,
+      "accuracy": 91.88
+    },
+    "unverified": 0,
+    "errors": 0,
+    "precision_ci": [
+      83.1,
+      88.3
+    ],
+    "recall_ci": [
+      72.82,
+      79.4
+    ],
+    "f1_ci": [
+      78.17,
+      82.94
+    ]
+  },
+  "acl": {
+    "n": 23205,
+    "tp": 1651,
+    "fp": 1014,
+    "fn": 818,
+    "tn": 19722,
+    "precision": 61.95,
+    "recall": 66.87,
+    "f1": 64.32,
+    "accuracy": 92.11,
+    "papers": {
+      "n": 3141,
+      "tp": 1191,
+      "fp": 417,
+      "fn": 204,
+      "tn": 1329,
+      "precision": 74.07,
+      "recall": 85.38,
+      "f1": 79.32,
+      "accuracy": 80.23
+    },
+    "unverified": 0,
+    "errors": 0,
+    "precision_ci": [
+      59.64,
+      64.03
+    ],
+    "recall_ci": [
+      64.79,
+      68.94
+    ],
+    "f1_ci": [
+      62.42,
+      65.91
+    ]
+  },
+  "multicite": {
+    "n": 7461,
+    "tp": 19,
+    "fp": 4,
+    "fn": 45,
+    "tn": 7393,
+    "precision": 82.61,
+    "recall": 29.69,
+    "f1": 43.68,
+    "accuracy": 99.34,
+    "papers": {
+      "n": 899,
+      "tp": 18,
+      "fp": 4,
+      "fn": 35,
+      "tn": 842,
+      "precision": 81.82,
+      "recall": 33.96,
+      "f1": 48.0,
+      "accuracy": 95.66
+    },
+    "unverified": 0,
+    "errors": 0,
+    "precision_ci": [
+      66.67,
+      96.0
+    ],
+    "recall_ci": [
+      19.4,
+      41.82
+    ],
+    "f1_ci": [
+      30.99,
+      56.31
+    ]
+  }
+}

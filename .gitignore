@@ -3,3 +3,9 @@ __pycache__/
 output/
 *.pdf
 .env
+/model/
+/features-*.pt
+/fws.csv
+/mc.json
+/scibert.json
+/scibert_results.json

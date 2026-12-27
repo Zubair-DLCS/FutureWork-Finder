@@ -81,3 +81,75 @@ def classifier(model):
 
 def parameters(net):
     return {k: v for k,v in net.named_parameters() if v.requires_grad}
+
+
+def directory():
+    return Path(os.getenv('FWF_SCIBERT_DIR', str(Path.home()/'.cache'/'fwf-scibert')))
+
+
+def download():
+    import requests
+    from tempfile import TemporaryDirectory
+    url = ('https://huggingface.co/allenai/scibert_scivocab_uncased/resolve/'
+           '24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1/')
+    folder = directory()
+    folder.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=folder) as tmp:
+        for name, digest in DIGESTS.items():
+            target = folder / name
+            if target.exists():
+                with target.open('rb') as f:
+                    if hashlib.file_digest(f, 'sha256').hexdigest() == digest:
+                        continue
+            path = Path(tmp)/name
+            with requests.get(url+name, timeout=120, stream=True) as response:
+                response.raise_for_status()
+                with path.open('wb') as f:
+                    for chunk in response.iter_content(1024*1024):
+                        f.write(chunk)
+            with path.open('rb') as f:
+                if hashlib.file_digest(f, 'sha256').hexdigest() != digest:
+                    raise ValueError(f'Unexpected SciBERT file {name}')
+            path.replace(target)
+
+
+@lru_cache(maxsize=1)
+def runtime():
+    import json
+    import base64
+    from threading import Lock
+    try:
+        from safetensors.torch import load
+        tokenizer, model = base(directory())
+    except (ImportError, FileNotFoundError) as exc:
+        raise RuntimeError('Complete the optional SciBERT setup in README.md first.') from exc
+    artifact = json.loads(Path(__file__).with_name('scibert.json').read_text())
+    net = classifier(model)
+    state = load(base64.b64decode(artifact['weights'], validate=True))
+    if set(state) != set(parameters(net)):
+        raise ValueError('Unexpected SciBERT adapter parameters')
+    net.load_state_dict(state, strict=False)
+    return tokenizer, model, net.eval(), artifact['threshold'], Lock()
+
+
+def scores(records):
+    tokenizer, model, net, threshold, lock = runtime()
+    import torch
+    # Serialize hook registration when Streamlit sessions share the frozen model.
+    with lock, torch.no_grad():
+        features = encode(tokenizer, model, records).half().float()
+        return net(features).sigmoid().tolist(), threshold
+
+
+def extract(records):
+    if not records:
+        return []
+    values, cutoff = scores(records)
+    return [dict(quote=r['text'], direction=r['text'], section=r['section'],
+                 page=r['page'], confidence='SciBERT candidate', score=value)
+            for r,value in zip(records, values, strict=True) if value >= cutoff]
+
+
+if __name__ == '__main__':
+    download()
+    print('Verified SciBERT files in', directory())
