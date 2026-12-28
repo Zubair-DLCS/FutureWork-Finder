@@ -24,3 +24,5 @@ output/
 /source-audit/
 /assisted*/
 /FutureWork-Decisions*.json
+/domain-private/
+/features-*.safetensors

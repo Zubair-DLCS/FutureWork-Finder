@@ -15,7 +15,14 @@ def audit(path,rows,mode="semantic"):
     result=analyze([path],mode)[0]
     if result['error']:
         raise RuntimeError(result['error'])
-    records=read_paper(path,paragraphs=True)
+    domain = mode.startswith('domain-')
+    records=read_paper(path,paragraphs=not domain)
+    fields=('section','page') if domain else ('section','page','paragraph')
+    if domain:
+        combined=result['items']+result['review_queue']
+        assert sorted(r['source_index'] for r in combined)==list(range(len(records)))
+        for row in result['review_queue']:
+            assert all(row[k]==records[row['source_index']][k] for k in ('text','section','page'))
     with pymupdf.open(path) as doc:
         pages=[norm(p.get_text()) for p in doc]
     quotes=set()
@@ -23,7 +30,7 @@ def audit(path,rows,mode="semantic"):
     for item in result['items']:
         original=records[item['source_index']]
         assert item['quote']==original['text']==item['direction']
-        assert all(item[k]==original[k] for k in ('section','page','paragraph'))
+        assert all(item[k]==original[k] for k in fields)
         s=norm(item['quote'])
         quotes.add(s)
         matched+=int(bool(s) and s in pages[item['page']-1])
@@ -40,7 +47,7 @@ def audit(path,rows,mode="semantic"):
 if __name__=='__main__':
     import argparse
     parser=argparse.ArgumentParser()
-    parser.add_argument('--mode',choices=['semantic','rerank'],default='semantic')
+    parser.add_argument('--mode',choices=['semantic','rerank','domain-nlp'],default='semantic')
     mode=parser.parse_args().mode
     groups=corpus('fws.csv')
     ids=[k for k in groups if re.fullmatch(r'p[0-9]{2}-[0-9]{4}',k)][:5]

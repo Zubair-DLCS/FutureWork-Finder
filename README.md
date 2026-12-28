@@ -71,6 +71,14 @@ longer than Hybrid offline. Each selection preserves the original sentence and p
 Scores are classifier outputs, not calibrated confidence estimates.
 See [sentence-level evaluation](benchmarks/SCIBERT.md) for limits.
 
+## Field-specific screening
+
+After the SciBERT setup, select **SciBERT · NLP** or **SciBERT · Biomedical**.
+Use `python main.py paper.pdf --mode domain-nlp` or `--mode domain-bio` on the command line.
+These experimental modes score every extracted sentence locally. The JSON includes
+rejected text for review. Check [results and limitations](benchmarks/DOMAIN.md)
+before using the output in a literature review.
+
 ## Optional Context BERT setup
 
 Install the Python dependencies using the first three commands under SciBERT setup.
