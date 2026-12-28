@@ -1,0 +1,36 @@
+name: Full SciBERT CPU comparison
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/expert-directions]
+    paths: ['benchmarks/expert_cpu.py', '.github/workflows/expert_cpu.yml']
+permissions:
+  contents: read
+jobs:
+  train:
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [control, expanded]
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: bash benchmarks/domain_setup.sh
+      - run: pip install -q pyarrow==21.0.0
+      - run: ln -s "$HOME/.cache/fwf-scibert" model
+      - run: python -u -m benchmarks.expert_cpu ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: full-${{ matrix.mode }}
+          path: |
+            ${{ matrix.mode }}.json
+            ${{ matrix.mode }}.safetensors
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
