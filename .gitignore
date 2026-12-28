@@ -26,3 +26,4 @@ output/
 /FutureWork-Decisions*.json
 /domain-private/
 /features-*.safetensors
+/expert-output/

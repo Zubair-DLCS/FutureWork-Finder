@@ -6,6 +6,7 @@ from .source_data import canonical, sources, summarize
 
 URL = ('https://huggingface.co/datasets/DanL/scientific-challenges-and-directions-dataset/'
        'resolve/4ed6a771c6c5b38cb2c4e84b11fc04646d0818fb/data/')
+DIGESTS = {"test":"4c216cfed1a95b7f80bea051d25721a0e4af9739ed7a35c4eb688c18b62e0495","dev":"3dccf67868caa223e6021c238a22ad4dd5cdb998c85cf75f757f3fe2753c1e54","train":"e2fff5db8e641f4f8e6f3dcc4e446eba242a5e3f2d54ebfd69f82e3ffcfbb76e"}
 COUNTS = {'test': (1459,332), 'dev': (284,65), 'train': (1151,261)}
 
 
@@ -20,6 +21,8 @@ def fetch(split):
     response = session.get(URL+split+'-00000-of-00001.parquet', timeout=90)
     response.raise_for_status()
     raw = response.content
+    if hashlib.sha256(raw).hexdigest() != DIGESTS[split]:
+        raise ValueError('Unexpected direction file')
     rows = pq.read_table(io.BytesIO(raw)).to_pylist()
     print(split, hashlib.sha256(raw).hexdigest(), len(rows), list(rows[0]),
           sum(r['label'][1] for r in rows), flush=True)
