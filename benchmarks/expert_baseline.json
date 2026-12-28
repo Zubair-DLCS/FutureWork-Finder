@@ -1,0 +1,247 @@
+{
+  "control": {
+    "cutoff": 0.47,
+    "n": 39892,
+    "nlp": {
+      "n": 23205,
+      "tp": 1504,
+      "fp": 681,
+      "fn": 965,
+      "tn": 20055,
+      "precision": 68.83,
+      "recall": 60.92,
+      "f1": 64.63,
+      "accuracy": 92.91,
+      "papers": {
+        "n": 3141,
+        "tp": 1119,
+        "fp": 298,
+        "fn": 276,
+        "tn": 1448,
+        "precision": 78.97,
+        "recall": 80.22,
+        "f1": 79.59,
+        "accuracy": 81.73
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        66.5,
+        70.95
+      ],
+      "recall_ci": [
+        58.79,
+        63
+      ],
+      "f1_ci": [
+        62.77,
+        66.32
+      ]
+    },
+    "bio": {
+      "n": 2360,
+      "tp": 23,
+      "fp": 18,
+      "fn": 86,
+      "tn": 2233,
+      "precision": 56.1,
+      "recall": 21.1,
+      "f1": 30.67,
+      "accuracy": 95.59,
+      "papers": {
+        "n": 16,
+        "tp": 10,
+        "fp": 0,
+        "fn": 4,
+        "tn": 2,
+        "precision": 100,
+        "recall": 71.43,
+        "f1": 83.33,
+        "accuracy": 75
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        36.59,
+        83.87
+      ],
+      "recall_ci": [
+        12.7,
+        32.79
+      ],
+      "f1_ci": [
+        19.74,
+        44.83
+      ]
+    },
+    "cord": {
+      "n": 1459,
+      "tp": 75,
+      "fp": 42,
+      "fn": 257,
+      "tn": 1085,
+      "precision": 64.1,
+      "recall": 22.59,
+      "f1": 33.41,
+      "accuracy": 79.51,
+      "papers": {
+        "n": 893,
+        "tp": 71,
+        "fp": 35,
+        "fn": 198,
+        "tn": 589,
+        "precision": 66.98,
+        "recall": 26.39,
+        "f1": 37.87,
+        "accuracy": 73.91
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        55.05,
+        73.27
+      ],
+      "recall_ci": [
+        18.27,
+        27.32
+      ],
+      "f1_ci": [
+        27.83,
+        39.12
+      ]
+    }
+  },
+  "expanded": {
+    "cutoff": 0.48,
+    "n": 41043,
+    "nlp": {
+      "n": 23205,
+      "tp": 1509,
+      "fp": 745,
+      "fn": 960,
+      "tn": 19991,
+      "precision": 66.95,
+      "recall": 61.12,
+      "f1": 63.9,
+      "accuracy": 92.65,
+      "papers": {
+        "n": 3141,
+        "tp": 1134,
+        "fp": 332,
+        "fn": 261,
+        "tn": 1414,
+        "precision": 77.35,
+        "recall": 81.29,
+        "f1": 79.27,
+        "accuracy": 81.12
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        64.51,
+        69.17
+      ],
+      "recall_ci": [
+        58.95,
+        63.36
+      ],
+      "f1_ci": [
+        61.96,
+        65.55
+      ],
+      "change": {
+        "f1_difference_pp": -0.73,
+        "ci": [
+          -1.35,
+          -0.15
+        ]
+      }
+    },
+    "bio": {
+      "n": 2360,
+      "tp": 31,
+      "fp": 26,
+      "fn": 78,
+      "tn": 2225,
+      "precision": 54.39,
+      "recall": 28.44,
+      "f1": 37.35,
+      "accuracy": 95.59,
+      "papers": {
+        "n": 16,
+        "tp": 10,
+        "fp": 0,
+        "fn": 4,
+        "tn": 2,
+        "precision": 100,
+        "recall": 71.43,
+        "f1": 83.33,
+        "accuracy": 75
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        36.99,
+        86.67
+      ],
+      "recall_ci": [
+        14.56,
+        41.57
+      ],
+      "f1_ci": [
+        22.64,
+        53.19
+      ],
+      "change": {
+        "f1_difference_pp": 6.68,
+        "ci": [
+          -1.58,
+          10.94
+        ]
+      }
+    },
+    "cord": {
+      "n": 1459,
+      "tp": 116,
+      "fp": 56,
+      "fn": 216,
+      "tn": 1071,
+      "precision": 67.44,
+      "recall": 34.94,
+      "f1": 46.03,
+      "accuracy": 81.36,
+      "papers": {
+        "n": 893,
+        "tp": 111,
+        "fp": 46,
+        "fn": 158,
+        "tn": 578,
+        "precision": 70.7,
+        "recall": 41.26,
+        "f1": 52.11,
+        "accuracy": 77.16
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        60.12,
+        74.36
+      ],
+      "recall_ci": [
+        29.91,
+        40.24
+      ],
+      "f1_ci": [
+        40.49,
+        51.73
+      ],
+      "change": {
+        "f1_difference_pp": 12.62,
+        "ci": [
+          8.72,
+          16.96
+        ]
+      }
+    }
+  }
+}

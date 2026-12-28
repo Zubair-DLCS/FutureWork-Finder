@@ -45,6 +45,10 @@ def fit(mode,data,annotations,labels,out):
     domains = ['nlp','bio'] if mode=='joint' else [mode]
     train,weights = training(data,annotations,labels,domains)
     dev = {k:v for d in domains for k,v in data[d+'_dev'].items()}
+    return fit_groups(mode, data, train, weights, dev, ('nlp','bio'), out)
+
+
+def fit_groups(mode, data, train, weights, dev, targets, out):
     net = FullModel().cuda()
     tokens,y = encode(net,train)
     valid,gold = encode(net,dev)
@@ -86,7 +90,7 @@ def fit(mode,data,annotations,labels,out):
             save_file({k:v.contiguous() for k,v in net.state_dict().items()},str(path),metadata={'threshold':str(best[-1])})
     net.load_state_dict(load_file(path))
     result['sha256'] = hashlib.sha256(path.read_bytes()).hexdigest()
-    for target in ('nlp','bio'):
+    for target in targets:
         groups = data[target+'_test']
         x,_ = encode(net,groups)
         values = predict(net,x)

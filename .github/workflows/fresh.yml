@@ -1,0 +1,51 @@
+name: Fresh paper review packet
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/expert-directions]
+    paths: ['benchmarks/fresh*', '.github/workflows/fresh.yml', 'tests/test_fresh.py', 'benchmarks/FRESH.md']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r requirements.txt pyarrow==21.0.0
+      - run: curl -fsSL --retry 4 https://raw.githubusercontent.com/xiangyi-njust/FWS/main/Dataset/Corpus_For_FWS_Recognition.csv -o fws.csv
+      - run: python -m pytest -q
+      - run: python -u -m benchmarks.fresh_review
+      - name: Verify independent worksheets and package the coordinator tools
+        run: |
+          cp benchmarks/fresh_finish.py benchmarks/FRESH.md fresh-private/
+          python - <<'PY'
+          from benchmarks.fresh_finish import check
+          import csv, json, pathlib
+          folder = pathlib.Path('fresh-private')
+          items = json.loads((folder/'items.json').read_text())
+          check(items,json.loads(pathlib.Path('benchmarks/fresh_manifest.json').read_text()))
+          assert len(items) == 2040
+          assert len(json.loads((folder/'credits.json').read_text())) == 48
+          orders = []
+          for role in 'AB':
+              with (folder/(role+'.csv')).open(encoding='utf-8-sig',newline='') as f:
+                  rows = list(csv.DictReader(f))
+              assert len(rows) == len(items)
+              assert all(r['sentence']=='Text | '+items[r['id']][-1]['text'] and
+                         r['label']==r['reason']=='' for r in rows)
+              orders.append([r['id'] for r in rows])
+              assert set(orders[-1]) == set(items)
+          assert orders[0] != orders[1]
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FutureWork-Review-v1
+          path: fresh-private/
+          retention-days: 90
+          if-no-files-found: error
