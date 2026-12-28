@@ -17,8 +17,8 @@ st.title("FutureWork Finder")
 st.write("Find research directions proposed by the authors. Check each passage against its PDF page.")
 files = st.file_uploader(f"Choose up to {MAX_PAPERS} searchable PDFs", type="pdf",
                          accept_multiple_files=True)
-mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm", "semantic"], horizontal=True,
-                format_func={"semantic": "Semantic + Ollama", "hybrid": "Hybrid offline", "hybrid-llm": "Hybrid + Ollama",
+mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm", "semantic", "rerank"], horizontal=True,
+                format_func={"rerank": "Semantic + SciBERT", "semantic": "Semantic + Ollama", "hybrid": "Hybrid offline", "hybrid-llm": "Hybrid + Ollama",
                              "scibert": "SciBERT", "context": "Context BERT",
                              "rules": "Legacy rules", "llm": "Legacy model"}.get)
 ready = True
@@ -32,10 +32,15 @@ if mode.startswith("hybrid"):
 if mode == "semantic":
     st.warning("Experimental. Most selections were false positives in the pilot. Check the original page and read unselected text before drawing conclusions.")
     st.text("Embedding model: " + os.getenv("FWF_EMBED_MODEL", "all-minilm"))
-if mode in ("llm", "hybrid-llm", "semantic"):
+if mode == "rerank":
+    st.warning("Experimental. SciBERT ranks retrieved sentences locally. Check the PDF for false positives and missed proposals.")
+if mode in ("llm", "hybrid-llm", "semantic", "rerank"):
     host = urlsplit(os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")).hostname
     st.warning("Paper text will be sent to the configured model server.")
-    st.text(f"Server: {host}  •  Model: {os.getenv('LLM_MODEL', 'llama3.1:8b')}")
+    if mode == "rerank":
+        st.text(f"Embedding server: {host}  •  Model: {os.getenv('FWF_EMBED_MODEL', 'all-minilm')}")
+    else:
+        st.text(f"Server: {host}  •  Model: {os.getenv('LLM_MODEL', 'llama3.1:8b')}")
     ready = st.checkbox("I agree to send these papers to this server.")
 else:
     st.caption("Runs on the machine hosting this app. No external model or API key required.")

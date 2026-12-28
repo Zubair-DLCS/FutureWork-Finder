@@ -19,6 +19,7 @@ or extraction method clears the current results. Web reports stay in the session
 ## Use
     python main.py paper1.pdf paper2.pdf          # hybrid offline
     python main.py paper1.pdf --mode hybrid-llm  # contextual review with Ollama
+    python main.py paper1.pdf --mode rerank     # MiniLM retrieval and local SciBERT ranking
     python main.py paper1.pdf --mode semantic    # experimental, requires Ollama embeddings and chat
     python main.py paper1.pdf --mode scibert     # optional local transformer
     python main.py paper1.pdf --mode context     # fully fine-tuned context BERT
@@ -88,6 +89,12 @@ sentence when available. The supporting sentence may be elsewhere in the section
 The model runs locally. It returns the target sentence with its page and section.
 Review the [cross-domain results and limitations](benchmarks/CONTEXT.md) before use.
 GitHub Actions artifacts expire. The training workflow can regenerate a local model.
+
+## Supervised reranking
+
+Choose **Semantic + SciBERT** for experimental ranking. Biomedical recall was only 3.67%.
+Requires the optional SciBERT setup and an embedding server. See the
+[setup, data handling and evaluation](benchmarks/RERANK.md) before use.
 
 ## Semantic research intent
 

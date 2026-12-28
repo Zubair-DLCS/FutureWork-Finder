@@ -11,8 +11,8 @@ from futurework.pipeline import analyze
 from futurework.reader import read_paper
 
 
-def audit(path,rows):
-    result=analyze([path],'semantic')[0]
+def audit(path,rows,mode="semantic"):
+    result=analyze([path],mode)[0]
     if result['error']:
         raise RuntimeError(result['error'])
     records=read_paper(path,paragraphs=True)
@@ -38,6 +38,10 @@ def audit(path,rows):
 
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--mode',choices=['semantic','rerank'],default='semantic')
+    mode=parser.parse_args().mode
     groups=corpus('fws.csv')
     ids=[k for k in groups if re.fullmatch(r'p[0-9]{2}-[0-9]{4}',k)][:5]
     assert len(ids)==5
@@ -49,6 +53,6 @@ if __name__=='__main__':
             resp.raise_for_status()
             assert resp.content.startswith(b'%PDF')
             path.write_bytes(resp.content)
-            results[k]=audit(path,groups[k])
+            results[k]=audit(path,groups[k],mode)
             print('PDF-AUDIT',k,json.dumps(results[k]),flush=True)
-            Path('semantic-pdf.json').write_text(json.dumps(results,indent=2))
+            Path(mode+'-pdf.json').write_text(json.dumps(results,indent=2))
