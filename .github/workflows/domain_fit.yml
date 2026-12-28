@@ -1,0 +1,53 @@
+name: Domain SciBERT training
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/domain-adapters]
+    paths: ['benchmarks/domain_fit.py', 'benchmarks/domain_setup.sh', '.github/workflows/domain_fit.yml']
+permissions:
+  contents: read
+jobs:
+  encode:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: bash benchmarks/domain_setup.sh
+      - run: python -u -m benchmarks.domain_fit ${{ matrix.shard }} 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: features-${{ matrix.shard }}
+          path: features-*.safetensors
+          retention-days: 1
+          if-no-files-found: error
+  fit:
+    needs: encode
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: features-*
+          merge-multiple: true
+      - run: bash benchmarks/domain_setup.sh
+      - run: python -u -m benchmarks.domain_fit fit 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: domain-adapters
+          path: domain_*.json
+          if-no-files-found: error
