@@ -74,9 +74,12 @@ def parse(xml):
     license_node = meta.find('permissions/license')
     if license_node is None:
         return
-    url = license_node.get('{http://www.w3.org/1999/xlink}href','')
-    if not re.fullmatch(r'https?://creativecommons.org/licenses/by/4\.0/?',url):
+    urls = [e.get('{http://www.w3.org/1999/xlink}href','') for e in license_node.iter()]
+    urls.extend(words(license_node).split())
+    if not any(re.fullmatch(r'https?://creativecommons.org/licenses/by/4\.0/?',u.rstrip('.,;)'))
+               for u in urls):
         return
+    url = 'https://creativecommons.org/licenses/by/4.0/'
     doi = words(meta.find("article-id[@pub-id-type='doi']")).lower()
     authors = [words(a.find('given-names'))+' '+words(a.find('surname'))
                for a in meta.findall(".//contrib[@contrib-type='author']/name")]
@@ -118,7 +121,7 @@ def build(folder,discover=False):
                 parsed = parse(xml)
                 if position<3:
                     root = ET.fromstring(xml)
-                    print(k,root.get('article-type'),[n.attrib for n in root.findall('./front/article-meta/permissions/license')],len(parsed[1]) if parsed else None,flush=True)
+                    print(k,root.get('article-type'),[n.attrib for n in root.findall('./front/article-meta/permissions/license//*')],len(parsed[1]) if parsed else None,flush=True)
             except (requests.RequestException,ET.ParseError) as error:
                 print(k,str(error)[:180],flush=True)
                 if discover:
