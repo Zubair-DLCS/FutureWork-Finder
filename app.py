@@ -17,11 +17,15 @@ st.title("FutureWork Finder")
 st.write("Find research directions proposed by the authors. Check each passage against its PDF page.")
 files = st.file_uploader(f"Choose up to {MAX_PAPERS} searchable PDFs", type="pdf",
                          accept_multiple_files=True)
-mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm", "semantic", "rerank"], horizontal=True,
-                format_func={"rerank": "Semantic + SciBERT", "semantic": "Semantic + Ollama", "hybrid": "Hybrid offline", "hybrid-llm": "Hybrid + Ollama",
+mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm", "semantic", "rerank", "domain-nlp", "domain-bio"], horizontal=True,
+                format_func={"domain-nlp": "SciBERT · NLP", "domain-bio": "SciBERT · Biomedical",
+                             "rerank": "Semantic + SciBERT", "semantic": "Semantic + Ollama", "hybrid": "Hybrid offline", "hybrid-llm": "Hybrid + Ollama",
                              "scibert": "SciBERT", "context": "Context BERT",
                              "rules": "Legacy rules", "llm": "Legacy model"}.get)
 ready = True
+if mode.startswith("domain-"):
+    st.caption("Complete the optional SciBERT setup in README.md. Local SciBERT scores every extracted sentence. Choose the field that matches your papers. Use separate runs for mixed collections.")
+    st.warning("Experimental screening aid. Review the original paper and passages below the cutoff before excluding any study.")
 if mode == "context":
     st.caption("Uses a related sentence from the same section when available. Requires the optional context model from README.md.")
 if mode == "scibert":
@@ -89,6 +93,8 @@ if "results" in st.session_state:
         for item in result["items"]:
             with st.container(border=True):
                 st.text(f"PDF p. {item['page']}  ·  {item['section']}  ·  {item['confidence']}")
+                if "domain" in item:
+                    st.caption(f"Ranking score {item['score']:.3f} · Selection cutoff {item['cutoff']:.2f}")
                 st.text(item["direction"])
                 if item["direction"] != item["quote"]:
                     st.caption("Model-supplied quotation")

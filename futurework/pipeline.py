@@ -1,5 +1,5 @@
 from pathlib import Path
-from . import MAX_PAPERS, llm, rules, hybrid, scibert, context, semantic, reranker
+from . import MAX_PAPERS, llm, rules, hybrid, scibert, context, semantic, reranker, domain
 from .reader import read_paper
 
 
@@ -7,7 +7,7 @@ def analyze(paths, mode="hybrid"):
     if not 1 <= len(paths) <= MAX_PAPERS:
         raise ValueError(f"Give between 1 and {MAX_PAPERS} papers.")
     engines = {"context": context.extract, "scibert": scibert.extract, "rules": rules.extract, "llm": llm.extract}
-    if mode not in (*engines, "hybrid", "hybrid-llm", "semantic", "rerank"):
+    if mode not in (*engines, "hybrid", "hybrid-llm", "semantic", "rerank", "domain-nlp", "domain-bio"):
         raise ValueError("Unknown extraction method")
     results = []
     for path in map(Path, paths):
@@ -16,7 +16,10 @@ def analyze(paths, mode="hybrid"):
             if not records:
                 raise ValueError("No text found (scanned PDF? run OCR first).")
             result = {"paper": path.name, "error": None}
-            if mode in ("semantic", "rerank"):
+            if mode.startswith("domain-"):
+                result["review_queue"] = []
+                result["items"] = domain.extract(records, mode.split("-")[1], result["review_queue"])
+            elif mode in ("semantic", "rerank"):
                 result["review_queue"] = []
                 engine = reranker if mode == "rerank" else semantic
                 result["items"] = engine.extract(records, result["review_queue"])
