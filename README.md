@@ -202,3 +202,9 @@ personal PDFs or contact Crossref. The separate Live Ollama workflow runs
 these checks with a local Ollama container on an Ubuntu GitHub Actions runner.
 It also checks live selection of a source ID by the hybrid reviewer. The standard test suite does not require a running model.
 
+
+## Expert-labeled evaluation
+
+See the [matched training and evaluation report](benchmarks/EXPERT.md) for
+the CORD-19 research-direction labels, held-out papers and lexical controls.
+These are research experiments. The application default is unchanged.
