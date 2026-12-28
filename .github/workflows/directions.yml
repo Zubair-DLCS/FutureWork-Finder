@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feature/expert-directions]
-    paths: ['benchmarks/directions.py', '.github/workflows/directions.yml', 'tests/test_directions.py']
+    paths: ['benchmarks/directions.py', '.github/workflows/directions.yml', 'tests/test_directions.py', 'benchmarks/expert_baseline.py']
 permissions:
   contents: read
 jobs:
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: pip install -q -r requirements.txt pyarrow==21.0.0
+      - run: pip install -q -r requirements.txt pyarrow==21.0.0 scikit-learn==1.8.0
       - run: curl -fsSL --retry 4 https://raw.githubusercontent.com/xiangyi-njust/FWS/main/Dataset/Corpus_For_FWS_Recognition.csv -o fws.csv
-      - run: python -u -m benchmarks.directions
+      - run: python -u -m benchmarks.expert_baseline
       - run: python -m pytest -q
