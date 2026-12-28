@@ -11,6 +11,22 @@ from .full_scibert import FullModel, encode, assess, probabilities
 from .train_scibert import select
 
 
+def checkpoint(net, path, cutoff):
+    state = {k:v.contiguous() for k,v in net.state_dict().items()}
+    save_file(state, str(path), metadata={'threshold':str(cutoff)})
+
+
+def preflight(net):
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as tmp:
+        path = Path(tmp)/'check.safetensors'
+        checkpoint(net, path, 0.5)
+        restored = load_file(str(path))
+        assert restored.keys() == net.state_dict().keys()
+        assert all(torch.equal(restored[k],v) for k,v in net.state_dict().items())
+    print('Verified full checkpoint round trip', flush=True)
+
+
 def run(name):
     if name not in ('control','expanded'):
         raise ValueError(name)
@@ -54,7 +70,7 @@ def run(name):
         if best is None or choice[:2] > best[:2]:
             best = choice
             report.update(epoch=epoch,cutoff=best[-1])
-            save_file(net.state_dict(),str(path),metadata={'threshold':str(best[-1])})
+            checkpoint(net, path, best[-1])
     net.load_state_dict(load_file(str(path)))
     with path.open('rb') as f:
         report['sha256'] = hashlib.file_digest(f,'sha256').hexdigest()
@@ -70,4 +86,7 @@ def run(name):
 
 
 if __name__ == '__main__':
-    run(sys.argv[1])
+    if sys.argv[1] == 'preflight':
+        preflight(FullModel())
+    else:
+        run(sys.argv[1])

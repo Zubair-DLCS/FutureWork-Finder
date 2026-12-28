@@ -24,6 +24,7 @@ jobs:
       - run: bash benchmarks/domain_setup.sh
       - run: pip install -q pyarrow==21.0.0
       - run: ln -s "$HOME/.cache/fwf-scibert" model
+      - run: python -u -m benchmarks.expert_cpu preflight
       - run: python -u -m benchmarks.expert_cpu ${{ matrix.mode }}
       - uses: actions/upload-artifact@v4
         with:
