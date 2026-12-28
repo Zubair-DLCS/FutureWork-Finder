@@ -65,3 +65,29 @@ The [isolated training workflow](https://github.com/Zubair-DLCS/FutureWork-Finde
 runs each arm on a separate CPU runner. It uses full precision, 32 examples
 per batch and two epochs. Each job exports weights and a metrics file for
 seven days. Check the SHA-256 in the metrics file before using the checkpoint.
+
+## Full SciBERT on Tesla T4
+
+Both GPU fits completed on 28 December 2026. The notebook verified the SHA-256
+of both saved checkpoints, all six error counts and the ZIP integrity before
+export (874,845,029 bytes). These are the GPU results, independent of the
+optional CPU replication. Intervals are 95% paper bootstrap intervals for F1.
+
+| Model | Test | TP | FP | FN | Precision | Recall | F1 (interval) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Control | NLP | 1680 | 924 | 789 | 64.52% | 68.04% | 66.23% (64.33–67.97) |
+| Expanded | NLP | 1648 | 824 | 821 | 66.67% | 66.75% | 66.71% (64.88–68.41) |
+| Control | Biomedical | 59 | 21 | 50 | 73.75% | 54.13% | 62.43% (43.27–80.90) |
+| Expanded | Biomedical | 66 | 23 | 43 | 74.16% | 60.55% | 66.67% (50.79–81.90) |
+| Control | CORD-19 | 114 | 66 | 218 | 63.33% | 34.34% | 44.53% (39.16–49.70) |
+| Expanded | CORD-19 | 261 | 207 | 71 | 55.77% | 78.61% | 65.25% (61.36–69.24) |
+
+**Neither model met both targets.** On CORD-19 the expanded model found 147
+more positives but also selected 141 more negatives. On NLP it removed 100
+false positives while losing 32 true positives. On the 16 biomedical test papers
+it found seven more positives with two more false positives. The gains in F1
+are descriptive. These separate intervals do not test the paired difference.
+The previous joint GPU model reached 67.52% F1 on NLP and the biomedical
+specialist reached 69.89% on biomedical segments. This experiment did not
+surpass either figure. Retain human screening and test on fresh papers labeled
+under one shared definition before using automatic exclusions.
