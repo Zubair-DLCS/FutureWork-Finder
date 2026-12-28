@@ -1,0 +1,38 @@
+name: Reranker integration and PDF audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/semantic-scibert]
+    paths: ['tests/test_reranker.py','tests/test_semantic_ui.py','benchmarks/semantic_pdf.py','.github/workflows/rerank_tests.yml','app.py','main.py','futurework/**']
+permissions:
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Prepare supervised model
+        run: |
+          python -m pip install -q torch==2.7.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -q -r requirements.txt -r requirements-scibert.txt
+          for attempt in 1 2 3; do python -m futurework.scibert && break; sleep 5; done
+          python -c "from futurework.scibert import runtime; assert runtime()[3]==0.67"
+      - run: python -m pytest -q
+      - name: Prepare MiniLM and FWS
+        run: |
+          docker run -d --name ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.12.3
+          curl -fsS --retry 12 --retry-all-errors --retry-delay 2 http://localhost:11434/api/version
+          for attempt in 1 2 3; do docker exec ollama ollama pull all-minilm >pull.log 2>&1 && break; sleep 5; done
+          curl -fsS http://localhost:11434/api/tags > models.json
+          curl -fsSL --retry 4 https://raw.githubusercontent.com/xiangyi-njust/FWS/main/Dataset/Corpus_For_FWS_Recognition.csv -o fws.csv
+      - run: python -u -m benchmarks.semantic_pdf --mode rerank
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rerank-pdf
+          path: rerank-pdf.json
