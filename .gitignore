@@ -27,3 +27,4 @@ output/
 /domain-private/
 /features-*.safetensors
 /expert-output/
+/fresh-private/

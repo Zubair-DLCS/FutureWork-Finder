@@ -1,0 +1,22 @@
+name: Fresh paper review packet
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/expert-directions]
+    paths: ['benchmarks/fresh*', '.github/workflows/fresh.yml', 'tests/test_fresh.py']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r requirements.txt pyarrow==21.0.0
+      - run: curl -fsSL --retry 4 https://raw.githubusercontent.com/xiangyi-njust/FWS/main/Dataset/Corpus_For_FWS_Recognition.csv -o fws.csv
+      - run: python -u -m benchmarks.fresh_review --discover
