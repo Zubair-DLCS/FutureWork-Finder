@@ -1,31 +1,36 @@
 """Build a frozen, initially unlabeled cross-field review packet."""
 import argparse
-import csv
 import json
 from pathlib import Path
 import re
 import time
 import xml.etree.ElementTree as ET
-import requests
-from requests.adapters import HTTPAdapter
-from urllib3.util.retry import Retry
+from functools import lru_cache
 from .source_data import canonical, digest
 from .blind_review import export
-from futurework.reader import BOUNDARY
+BOUNDARY = re.compile(r'(?<!et al\.)(?<!e\.g\.)(?<!i\.e\.)(?<!Fig\.)(?<!Eq\.)(?<!Dr\.)(?<=[.?!])\s+(?=[A-Z(\["“•])')
 
 API = 'https://www.ebi.ac.uk/europepmc/webservices/rest/'
 TOPICS = {'education':'education','ecology':'biodiversity',
           'computing':'machine learning','energy':'renewable energy'}
 SPLITS = ['train']*6 + ['dev']*2 + ['test']*4
 FROZEN = Path(__file__).with_name('fresh_manifest.json')
-SESSION = requests.Session()
-SESSION.mount('https://',HTTPAdapter(max_retries=Retry(total=3,backoff_factor=1,
+
+
+@lru_cache(maxsize=1)
+def session():
+    import requests
+    from requests.adapters import HTTPAdapter
+    from urllib3.util.retry import Retry
+    client = requests.Session()
+    client.mount('https://',HTTPAdapter(max_retries=Retry(total=3,backoff_factor=1,
               status_forcelist=[429,500,502,503,504])))
+    return client
 
 
 def get(path, **params):
     time.sleep(.25)
-    response = SESSION.get(API+path,params=params,timeout=35)
+    response = session().get(API+path,params=params,timeout=35)
     response.raise_for_status()
     return response
 
@@ -37,6 +42,22 @@ def candidates(topic):
            and not re.search(r'correction|retract|editorial|protocol|erratum',r['title'],re.I)}
     print('Candidates',topic,len(ids),flush=True)
     return sorted(ids,key=lambda k:digest('fresh-v1/'+k))
+
+
+def article_xml(k):
+    if not re.fullmatch(r'PMC[0-9]+',k):
+        raise ValueError('Invalid PMC identifier')
+    base = 'https://pmc-oa-opendata.s3.amazonaws.com/'
+    response = session().get(base,params={'list-type':2,'prefix':k+'.'},timeout=12)
+    response.raise_for_status()
+    keys = [e.text for e in ET.fromstring(response.content).findall('.//{*}Key')
+            if e.text.endswith('.xml')]
+    if not keys:
+        return None
+    key = max(keys,key=lambda v:int(v.split('.')[1].split('/')[0]))
+    result = session().get(base+key,timeout=15)
+    result.raise_for_status()
+    return result.content
 
 
 def words(element):
@@ -76,6 +97,7 @@ def parse(xml):
 
 
 def build(folder,discover=False):
+    import requests
     from .directions import build as historical, paper_id
     data = historical()
     papers = {paper_id(k) for gs in data.values() for k in gs}
@@ -85,12 +107,20 @@ def build(folder,discover=False):
     for domain,topic in TOPICS.items():
         keys = candidates(topic) if discover else list(fixed[domain])
         chosen = manifest[domain] = {}
-        for k in keys:
+        for position,k in enumerate(keys[:60]):
             if k in papers:
                 continue
             try:
-                parsed = parse(get(k+'/fullTextXML').content)
-            except (requests.HTTPError,ET.ParseError):
+                xml = article_xml(k)
+                if not xml:
+                    print(k, 'unavailable',flush=True)
+                    continue
+                parsed = parse(xml)
+                if position<3:
+                    root = ET.fromstring(xml)
+                    print(k,root.get('article-type'),[n.attrib for n in root.findall('./front/article-meta/permissions/license')],len(parsed[1]) if parsed else None,flush=True)
+            except (requests.RequestException,ET.ParseError) as error:
+                print(k,str(error)[:180],flush=True)
                 if discover:
                     continue
                 raise
@@ -109,6 +139,7 @@ def build(folder,discover=False):
             split = SPLITS[len(chosen)]
             signature = digest(json.dumps(list(unique.values()),ensure_ascii=False))
             chosen[k] = dict(split=split,sha256=signature,n=len(unique))
+            print('ACCEPT',domain,k,len(unique),flush=True)
             credits[k] = info
             papers.add(k)
             dois.add(info['doi'])
