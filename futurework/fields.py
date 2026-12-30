@@ -13,7 +13,7 @@ TERMS = {
 
 
 def identify(records):
-    text = ' '.join(r['text'] for r in records).lower()
+    text = ' '.join(r.get('text','') for r in records).lower()
     hits = {field:[term for term in terms.split('|')
                    if re.search(r'\b'+re.escape(term)+r's?\b',text)]
             for field,terms in TERMS.items()}

@@ -2,6 +2,46 @@
 
 Upload up to 5 research papers (PDF) and get the future research work each one states, with section and page.
 
+## Windows setup and sentence review
+
+Download **FutureWork-Install.cmd** using the GitHub file page's **Download raw file**
+button. Save it in a normal folder and double-click it. Keep its window open.
+On first use it checks for Python 3.12 or 3.13. If neither is available it requests
+Python 3.12 from Windows Package Manager for the current account. Windows may
+prompt for confirmation. Internet access is needed for installation. App files and
+the virtual environment live in a revision-specific folder under
+`%LOCALAPPDATA%\FutureWorkFinder`. The launcher uses a pinned source revision.
+Restart it to reopen the installed app. Close the console to stop the server.
+
+Choose **Review sentences** in the sidebar. Extract the ZIP assigned to you,
+open A.csv or B.csv, then select Yes, No or Uncertain. An uncertain decision
+requires a note. The next pending item appears automatically. Download progress
+before closing the tab or changing files. Reopen that CSV to resume. Preserve
+the original file name when returning decisions. Keep reviewer answers private.
+
+## Full SciBERT on CPU
+
+Hybrid offline stays selected by default. For the optional full models, place
+expanded.zip or control.zip from the project owner's draft release beside the
+Windows launcher before running it. Do not extract the ZIP. The launcher also
+accepts full-expanded.zip and full-control.zip from Actions. It verifies the
+checkpoint and downloads the extra CPU packages and base model. Allow several
+GB for setup. Draft downloads require repository write access. No weights are
+embedded in the launcher.
+
+For manual setup, follow the SciBERT setup below and run
+`python -m futurework.full expanded.zip` or `python -m futurework.full control.zip`.
+Choose **Full SciBERT · Expanded** or **Full SciBERT · Control** in the app.
+The CLI modes are `full-expanded` and `full-control`. Both score every extracted
+sentence using the same section context as training and preserve below-cutoff
+sentences in JSON. The development cutoffs are 0.28 and 0.54 respectively.
+The [evaluation](benchmarks/EXPERT.md) does not support automatic exclusion.
+
+The estimated field is a keyword hint for each paper. It requires two distinct
+matches, lists ties and shows the matched terms. It never switches models.
+PDF reading filters short recurring page margins and handles common abbreviations.
+Check page evidence, especially on scans, multi-column pages or split sentences.
+
 ## Start on Windows
 
 Install Python 3.12 or 3.13. Download the repository ZIP, extract it and double-click

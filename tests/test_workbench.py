@@ -40,7 +40,7 @@ def test_bad_zip(tmp_path,monkeypatch):
 def test_review(tmp_path):
     uid = 'a'*64
     raw = ('id,sentence,label,reason\n'+uid+',Text | Sample sentence,,\n').encode()
-    app = AppTest.from_file('app.py').run()
+    app = AppTest.from_file(str(Path('app.py').resolve())).run()
     app.sidebar.selectbox[0].set_value('Review sentences').run()
     app.file_uploader[0].upload('A.csv',raw,'text/csv')
     app.run()
