@@ -10,7 +10,19 @@ HEADING = re.compile(
     r"outlook|summary|perspectives?|concluding remarks|broader impact|ethic\w*|"
     r"open (?:issues|challenges|problems|research)|research (?:gaps|directions|agenda)|"
     r"challenges|references|bibliography|acknowledg\w+|appendi(?:x|ces))\b[^.?!]{0,70})[:.]?$", re.I)
-BOUNDARY = re.compile(r'(?<!et al\.)(?<!e\.g\.)(?<!i\.e\.)(?<!Fig\.)(?<!Eq\.)(?<!Dr\.)(?<=[.?!])\s+(?=[A-Z(\["“•])')
+BOUNDARY = re.compile(r'(?<!et al\.)(?<!e\.g\.)(?<!i\.e\.)(?<!Fig\.)(?<!Eq\.)(?<!Dr\.)(?<!Prof\.)(?<!Mrs\.)(?<!Mr\.)(?<!Ms\.)(?<!Figs\.)(?<!Eqs\.)(?<!vs\.)(?<!No\.)(?<!Sec\.)(?<![A-Z]\.[A-Z]\.)(?<=[.?!])\s+(?=[A-Z0-9(\["“•])')
+
+
+def running_lines(doc):
+    """Find short identical first or last lines on at least three pages."""
+    from collections import Counter
+    counts = Counter()
+    if len(doc) >= 3:
+        for page in doc:
+            lines = [line.strip() for line in page.get_text().splitlines() if line.strip()]
+            counts.update(set(lines[:1]+lines[-1:]))
+    return {t for t,n in counts.items() if n>=3 and n*2>=len(doc) and len(t)<100
+            and not HEADING.fullmatch(t) and not t.endswith(('.', '?', '!'))}
 
 
 def read_paper(path, *, paragraphs=False):
@@ -29,6 +41,7 @@ def read_paper(path, *, paragraphs=False):
         buffer.clear()
 
     with pymupdf.open(path) as doc:
+        repeated = running_lines(doc)
         for number, page in enumerate(doc, 1):
             previous = ""
             def lines():
@@ -42,7 +55,11 @@ def read_paper(path, *, paragraphs=False):
                     block_id += 1
                     yield from block[4].splitlines()
                     flush()
+            page_lines = [t.strip() for t in page.get_text().splitlines() if t.strip()] if repeated else []
+            margins = set(page_lines[:1]+page_lines[-1:]) & repeated
             for raw in lines():
+                if raw.strip() in margins:
+                    continue
                 before, previous = previous, raw.strip()
                 line = unicodedata.normalize("NFKC", raw).replace("\u00ad", "").strip()
                 match = HEADING.fullmatch(line)

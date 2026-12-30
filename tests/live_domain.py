@@ -9,7 +9,7 @@ from streamlit.testing.v1 import AppTest
 from futurework.reader import read_paper
 
 
-@pytest.mark.parametrize("mode", ["domain-nlp", "domain-bio"])
+@pytest.mark.parametrize("mode", ["domain-nlp", "domain-bio", "full-control", "full-expanded"])
 def test_local_pdf(mode, tmp_path):
     path = tmp_path / "example.pdf"
     with pymupdf.open() as doc:

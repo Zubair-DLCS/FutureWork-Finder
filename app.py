@@ -13,18 +13,23 @@ from futurework.review import review
 from futurework.pipeline import analyze, to_markdown
 
 st.set_page_config(page_title="FutureWork Finder", page_icon="🔎")
+if st.sidebar.selectbox("Workspace", ["Find future work", "Review sentences"]) == "Review sentences":
+    from futurework.annotate import show
+    show(st)
+    st.stop()
+
 st.title("FutureWork Finder")
 st.write("Find research directions proposed by the authors. Check each passage against its PDF page.")
 files = st.file_uploader(f"Choose up to {MAX_PAPERS} searchable PDFs", type="pdf",
                          accept_multiple_files=True)
-mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm", "semantic", "rerank", "domain-nlp", "domain-bio"], horizontal=True,
-                format_func={"domain-nlp": "SciBERT · NLP", "domain-bio": "SciBERT · Biomedical",
+mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm", "semantic", "rerank", "domain-nlp", "domain-bio", "full-expanded", "full-control"], horizontal=True,
+                format_func={"full-expanded":"Full SciBERT · Expanded", "full-control":"Full SciBERT · Control", "domain-nlp": "SciBERT · NLP", "domain-bio": "SciBERT · Biomedical",
                              "rerank": "Semantic + SciBERT", "semantic": "Semantic + Ollama", "hybrid": "Hybrid offline", "hybrid-llm": "Hybrid + Ollama",
                              "scibert": "SciBERT", "context": "Context BERT",
                              "rules": "Legacy rules", "llm": "Legacy model"}.get)
 ready = True
-if mode.startswith("domain-"):
-    st.caption("Complete the optional SciBERT setup in README.md. Local SciBERT scores every extracted sentence. Choose the field that matches your papers. Use separate runs for mixed collections.")
+if mode.startswith(("domain-","full-")):
+    st.caption("Complete the optional SciBERT setup in README.md. Local SciBERT scores every extracted sentence. Full modes also need the corresponding verified model ZIP.")
     st.warning("Experimental screening aid. Review the original paper and passages below the cutoff before excluding any study.")
 if mode == "context":
     st.caption("Uses a related sentence from the same section when available. Requires the optional context model from README.md.")
@@ -85,6 +90,9 @@ if "results" in st.session_state:
     for i, result in enumerate(results, 1):
         st.divider()
         st.text(f"{i}. {result['paper']}")
+        if "topic" in result:
+            topic = result["topic"]
+            st.caption("Estimated field · " + topic["field"] + (" · " + ", ".join(topic["terms"]) if topic["terms"] else ""))
         if result["error"]:
             st.error("Could not analyze this PDF.")
             st.text(result["error"])
