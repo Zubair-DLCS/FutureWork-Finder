@@ -1,0 +1,71 @@
+name: Consensus continuation
+on:
+  push:
+    branches: [feature/consensus]
+    paths: [benchmarks/consensus.py, .github/workflows/consensus.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  OPENBLAS_NUM_THREADS: 2
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: FutureWork-Review-v1
+          run-id: 52299171344
+          github-token: ${{ github.token }}
+          path: fresh-private
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-expanded
+          run-id: 52293959547
+          github-token: ${{ github.token }}
+          path: weights
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: bash benchmarks/domain_setup.sh && pip install -q pyarrow==21.0.0
+      - run: ln -s "$HOME/.cache/fwf-scibert" model
+      - run: python -u -m benchmarks.consensus train
+      - uses: actions/upload-artifact@v4
+        with:
+          name: consensus-candidate
+          path: candidate.*
+          compression-level: 0
+          retention-days: 30
+  evaluate:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [compare,0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: consensus-candidate
+      - run: bash benchmarks/domain_setup.sh && pip install -q pyarrow==21.0.0
+      - run: ln -s "$HOME/.cache/fwf-scibert" model
+      - uses: actions/download-artifact@v4
+        if: matrix.shard == 'compare'
+        with:
+          name: full-expanded
+          run-id: 52293959547
+          github-token: ${{ github.token }}
+          path: weights
+      - run: python -u -m benchmarks.consensus ${{ matrix.shard }}
