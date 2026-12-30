@@ -1,0 +1,278 @@
+{
+  "run": 52747810736,
+  "baseline_sha": "8f8801535ef4679849f99fe5029b04c6c1b4e3075c9c13daa93a271f188ea786",
+  "candidate_sha": "48b31be7f0d9117314090b4c217d3c44000c9e36ea17dab8f35d2a0eedc5c048",
+  "paired": {
+    "f1_difference_pp": -3.49,
+    "ci": [
+      -10.08,
+      2.01
+    ]
+  },
+  "baseline": {
+    "cord_dev": {
+      "n": 284,
+      "tp": 42,
+      "fp": 31,
+      "fn": 23,
+      "tn": 188,
+      "precision": 57.53,
+      "recall": 64.62,
+      "f1": 60.87,
+      "accuracy": 80.99,
+      "papers": {
+        "n": 179,
+        "tp": 39,
+        "fp": 23,
+        "fn": 16,
+        "tn": 101,
+        "precision": 62.9,
+        "recall": 70.91,
+        "f1": 66.67,
+        "accuracy": 78.21
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        46.67,
+        68.92
+      ],
+      "recall_ci": [
+        51.43,
+        78.57
+      ],
+      "f1_ci": [
+        50.79,
+        71.23
+      ]
+    },
+    "cord_test": {
+      "n": 1459,
+      "tp": 249,
+      "fp": 153,
+      "fn": 83,
+      "tn": 974,
+      "precision": 61.94,
+      "recall": 75,
+      "f1": 67.85,
+      "accuracy": 83.82,
+      "papers": {
+        "n": 893,
+        "tp": 218,
+        "fp": 117,
+        "fn": 51,
+        "tn": 507,
+        "precision": 65.07,
+        "recall": 81.04,
+        "f1": 72.19,
+        "accuracy": 81.19
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        56.61,
+        67.08
+      ],
+      "recall_ci": [
+        70.03,
+        79.94
+      ],
+      "f1_ci": [
+        63.79,
+        72.01
+      ]
+    },
+    "bio_test": {
+      "n": 2360,
+      "tp": 74,
+      "fp": 29,
+      "fn": 35,
+      "tn": 2222,
+      "precision": 71.84,
+      "recall": 67.89,
+      "f1": 69.81,
+      "accuracy": 97.29,
+      "papers": {
+        "n": 16,
+        "tp": 14,
+        "fp": 0,
+        "fn": 0,
+        "tn": 2,
+        "precision": 100,
+        "recall": 100,
+        "f1": 100,
+        "accuracy": 100
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        55.45,
+        88.76
+      ],
+      "recall_ci": [
+        51.69,
+        85.25
+      ],
+      "f1_ci": [
+        53.53,
+        85.83
+      ]
+    },
+    "nlp_test": {
+      "n": 23205,
+      "tp": 1722,
+      "fp": 1120,
+      "fn": 747,
+      "tn": 19616,
+      "precision": 60.59,
+      "recall": 69.74,
+      "f1": 64.85,
+      "accuracy": 91.95,
+      "papers": {
+        "n": 3141,
+        "tp": 1213,
+        "fp": 435,
+        "fn": 182,
+        "tn": 1311,
+        "precision": 73.6,
+        "recall": 86.95,
+        "f1": 79.72,
+        "accuracy": 80.36
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        58.44,
+        62.8
+      ],
+      "recall_ci": [
+        67.58,
+        71.91
+      ],
+      "f1_ci": [
+        63.06,
+        66.61
+      ]
+    }
+  },
+  "candidate": {
+    "cord_dev": {
+      "n": 284,
+      "tp": 35,
+      "fp": 22,
+      "fn": 30,
+      "tn": 197,
+      "precision": 61.4,
+      "recall": 53.85,
+      "f1": 57.38,
+      "accuracy": 81.69,
+      "papers": {
+        "n": 179,
+        "tp": 33,
+        "fp": 15,
+        "fn": 22,
+        "tn": 109,
+        "precision": 68.75,
+        "recall": 60,
+        "f1": 64.08,
+        "accuracy": 79.33
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        48.53,
+        74.63
+      ],
+      "recall_ci": [
+        40.68,
+        68.18
+      ],
+      "f1_ci": [
+        45.67,
+        69.06
+      ]
+    },
+    "cord_test": {
+      "n": 1459,
+      "tp": 218,
+      "fp": 98,
+      "fn": 114,
+      "tn": 1029,
+      "precision": 68.99,
+      "recall": 65.66,
+      "f1": 67.28,
+      "accuracy": 85.47,
+      "papers": {
+        "n": 893,
+        "tp": 195,
+        "fp": 75,
+        "fn": 74,
+        "tn": 549,
+        "precision": 72.22,
+        "recall": 72.49,
+        "f1": 72.36,
+        "accuracy": 83.31
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        63.58,
+        74.6
+      ],
+      "recall_ci": [
+        60.76,
+        70.57
+      ],
+      "f1_ci": [
+        63.21,
+        71.67
+      ]
+    },
+    "bio_test": {
+      "n": 2360,
+      "tp": 68,
+      "fp": 24,
+      "fn": 41,
+      "tn": 2227,
+      "precision": 73.91,
+      "recall": 62.39,
+      "f1": 67.66,
+      "accuracy": 97.25,
+      "papers": {
+        "n": 16,
+        "tp": 13,
+        "fp": 0,
+        "fn": 1,
+        "tn": 2,
+        "precision": 100,
+        "recall": 92.86,
+        "f1": 96.3,
+        "accuracy": 93.75
+      },
+      "unverified": 0,
+      "errors": 0,
+      "precision_ci": [
+        56.55,
+        90.91
+      ],
+      "recall_ci": [
+        46.82,
+        79.35
+      ],
+      "f1_ci": [
+        50.98,
+        83.67
+      ]
+    },
+    "nlp_test": {
+      "n": 23205,
+      "tp": 1658,
+      "fp": 869,
+      "fn": 811,
+      "tn": 19867,
+      "precision": 65.61,
+      "recall": 67.15,
+      "f1": 66.37
+    }
+  }
+}
