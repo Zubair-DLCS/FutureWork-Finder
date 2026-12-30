@@ -13,7 +13,7 @@ exit /b 0
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$revision = '3a1a1057d834e6ba1ca5c044d818a9d4b37abdd4'
+$revision = '1f2b9e3730968148189ddf171fe9e9ea77f489f0'
 $root = Join-Path $env:LOCALAPPDATA "FutureWorkFinder\$revision"
 $src = Join-Path $root "FutureWork-Finder-$revision"
 $py = Join-Path $root 'env\Scripts\python.exe'
