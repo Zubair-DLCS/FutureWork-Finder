@@ -5,7 +5,7 @@ from futurework.pipeline import analyze, to_markdown
 
 parser = argparse.ArgumentParser(description="Find future research work in up to 5 papers.")
 parser.add_argument("papers", nargs="+", help="PDF files")
-parser.add_argument("--mode", choices=["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm", "semantic", "rerank", "domain-nlp", "domain-bio", "full-expanded", "full-control"], default="hybrid")
+parser.add_argument("--mode", choices=["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm", "semantic", "rerank", "domain-nlp", "domain-bio", "full-expanded", "full-control", "two-stage"], default="hybrid")
 parser.add_argument("--out", default="output")
 args = parser.parse_args()
 
