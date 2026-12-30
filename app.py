@@ -13,7 +13,12 @@ from futurework.review import review
 from futurework.pipeline import analyze, to_markdown
 
 st.set_page_config(page_title="FutureWork Finder", page_icon="🔎")
-if st.sidebar.selectbox("Workspace", ["Find future work", "Review sentences"]) == "Review sentences":
+workspace = st.sidebar.selectbox("Workspace", ["Find future work", "Review sentences", "Compare reviews"])
+if workspace == "Compare reviews":
+    from futurework.coordinator import show
+    show(st)
+    st.stop()
+if workspace == "Review sentences":
     from futurework.annotate import show
     show(st)
     st.stop()

@@ -254,3 +254,19 @@ These are research experiments. The application default is unchanged.
 The [review guide](benchmarks/FRESH.md) covers 2,040 unlabeled sentences
 from 48 papers. Run the Fresh paper review packet workflow to reproduce
 the two blank worksheets, source credits and offline adjudication tool.
+
+## Compare independently reviewed training batches
+
+Select **Compare reviews** in the sidebar. Load completed A.csv and B.csv from
+the same training batch (140 or 817 sentences). Preserve IDs, text and row
+order. The tool checks each worksheet against the original assignment.
+It cannot establish that reviewers worked independently.
+
+Download the agreement report. Rates use only pairs where both readers chose
+a binary answer. All disagreements and uncertain answers go to a blank
+adjudicate.csv. A third reader should open that file in **Review sentences**
+and give a reason for every decision. Keep the filename beginning with
+adjudicate. Return the completed CSV to **Compare reviews** for export.
+Unresolved labels are null. Keep the original decision files for audit.
+The two JSON exports are training-only. These samples cannot establish
+precision or recall on independent papers.
