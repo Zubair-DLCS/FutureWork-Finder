@@ -2,6 +2,19 @@
 
 Upload up to 5 research papers (PDF) and get the future research work each one states, with section and page.
 
+## Experimental two-stage screening
+
+After installing **Full SciBERT · Expanded** as described below, run
+`python -m futurework.two_stage` to download the pinned Qwen2.5-1.5B-Instruct
+verifier (about 3 GB). Restart Streamlit and choose **SciBERT + Qwen
+(experimental)** or run `python main.py paper.pdf --mode two-stage`.
+The models run locally. CPU verification can be slow and requires several GB of RAM.
+
+This option prioritizes finding more candidates and produces many false positives.
+Use it only with manual review. Check the page and section, including the rejected
+passages in the JSON. Hybrid offline remains the default.
+See [the evaluation and reproduction guide](benchmarks/CASCADE.md).
+
 ## Windows setup and sentence review
 
 Download **FutureWork-Install.cmd** using the GitHub file page's **Download raw file**
