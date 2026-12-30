@@ -1,0 +1,36 @@
+name: Training-only review signals
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/training-review-v1]
+    paths: ['benchmarks/review_signals.py','.github/workflows/review_signals.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: FutureWork-Review-v1
+          run-id: 52299171344
+          github-token: ${{ github.token }}
+          path: fresh-private
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: full-*
+          merge-multiple: true
+          run-id: 52293959547
+          github-token: ${{ github.token }}
+          path: weights
+      - run: bash benchmarks/domain_setup.sh
+      - run: ln -s "$HOME/.cache/fwf-scibert" model
+      - run: python -u -m benchmarks.review_signals
