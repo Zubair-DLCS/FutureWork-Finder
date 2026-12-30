@@ -8,17 +8,21 @@ def analyze(paths, mode="hybrid"):
     if not 1 <= len(paths) <= MAX_PAPERS:
         raise ValueError(f"Give between 1 and {MAX_PAPERS} papers.")
     engines = {"context": context.extract, "scibert": scibert.extract, "rules": rules.extract, "llm": llm.extract}
-    if mode not in (*engines, "hybrid", "hybrid-llm", "semantic", "rerank", "domain-nlp", "domain-bio", "full-expanded", "full-control"):
+    if mode not in (*engines, "hybrid", "hybrid-llm", "semantic", "rerank", "domain-nlp", "domain-bio", "full-expanded", "full-control", "two-stage"):
         raise ValueError("Unknown extraction method")
     results = []
     for path in map(Path, paths):
         try:
-            records = read_paper(path, paragraphs=True) if mode in ("semantic", "rerank") else read_paper(path)
+            records = read_paper(path, paragraphs=True) if mode in ("semantic", "rerank", "two-stage") else read_paper(path)
             if not records:
                 raise ValueError("No text found (scanned PDF? run OCR first).")
             result = {"paper": path.name, "error": None}
             result["topic"] = identify(records)
-            if mode.startswith(("domain-","full-")):
+            if mode == "two-stage":
+                from . import two_stage
+                result["review_queue"] = []
+                result["items"] = two_stage.extract(path, records, result["review_queue"])
+            elif mode.startswith(("domain-","full-")):
                 result["review_queue"] = []
                 result["items"] = domain.extract(records, mode.split("-")[1], result["review_queue"])
             elif mode in ("semantic", "rerank"):

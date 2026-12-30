@@ -27,12 +27,16 @@ st.title("FutureWork Finder")
 st.write("Find research directions proposed by the authors. Check each passage against its PDF page.")
 files = st.file_uploader(f"Choose up to {MAX_PAPERS} searchable PDFs", type="pdf",
                          accept_multiple_files=True)
-mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm", "semantic", "rerank", "domain-nlp", "domain-bio", "full-expanded", "full-control"], horizontal=True,
-                format_func={"full-expanded":"Full SciBERT · Expanded", "full-control":"Full SciBERT · Control", "domain-nlp": "SciBERT · NLP", "domain-bio": "SciBERT · Biomedical",
+mode = st.radio("Extraction method", ["hybrid", "hybrid-llm", "scibert", "context", "rules", "llm", "semantic", "rerank", "domain-nlp", "domain-bio", "full-expanded", "full-control", "two-stage"], horizontal=True,
+                format_func={"two-stage":"SciBERT + Qwen (experimental)", "full-expanded":"Full SciBERT · Expanded", "full-control":"Full SciBERT · Control", "domain-nlp": "SciBERT · NLP", "domain-bio": "SciBERT · Biomedical",
                              "rerank": "Semantic + SciBERT", "semantic": "Semantic + Ollama", "hybrid": "Hybrid offline", "hybrid-llm": "Hybrid + Ollama",
                              "scibert": "SciBERT", "context": "Context BERT",
                              "rules": "Legacy rules", "llm": "Legacy model"}.get)
 ready = True
+if mode == "two-stage":
+    st.caption("Local expanded SciBERT retrieves candidates. Qwen checks them in context. "
+               "Each result includes the page of a matching PDF block. See README.md for both model downloads.")
+    st.warning("Experimental. CPU verification can be slow. Check rejected passages before excluding a paper.")
 if mode.startswith(("domain-","full-")):
     st.caption("Complete the optional SciBERT setup in README.md. Local SciBERT scores every extracted sentence. Full modes also need the corresponding verified model ZIP.")
     st.warning("Experimental screening aid. Review the original paper and passages below the cutoff before excluding any study.")
@@ -106,6 +110,9 @@ if "results" in st.session_state:
         for item in result["items"]:
             with st.container(border=True):
                 st.text(f"PDF p. {item['page']}  ·  {item['section']}  ·  {item['confidence']}")
+                if "verifier_margin" in item:
+                    st.caption(f"Source index {item['source_index']} · SciBERT {item['scibert']:.3f} · "
+                               f"Qwen margin {item['verifier_margin']:.2f} · Combined score {item['score']:.2f}")
                 if "domain" in item:
                     st.caption(f"Ranking score {item['score']:.3f} · Selection cutoff {item['cutoff']:.2f}")
                 st.text(item["direction"])
@@ -120,4 +127,6 @@ if "results" in st.session_state:
                            "classifier score and appear only in the paper JSON, outside the findings.")
                 for passage in queue:
                     st.text(f"PDF p. {passage['page']} · {passage['section']}")
+                    if "reason" in passage and mode == "two-stage":
+                        st.caption(passage["reason"])
                     st.text(passage["text"])

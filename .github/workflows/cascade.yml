@@ -1,0 +1,22 @@
+name: Two-stage extraction tests
+on:
+  push:
+    branches: [feature/verified-cascade]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r requirements.txt pyarrow==21.0.0
+      - run: curl -fsSL --retry 4 https://raw.githubusercontent.com/xiangyi-njust/FWS/main/Dataset/Corpus_For_FWS_Recognition.csv -o fws.csv
+      - run: python -m py_compile app.py main.py futurework/two_stage.py benchmarks/cascade_eval.py
+      - run: python -m pytest -q

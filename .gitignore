@@ -28,3 +28,7 @@ output/
 /features-*.safetensors
 /expert-output/
 /fresh-private/
+
+/fw4/
+/qwen/
+/expanded.safetensors
