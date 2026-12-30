@@ -13,7 +13,7 @@ exit /b 0
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$revision = 'f02a5bc5db19d63d4727a0c4257d106bb767b857'
+$revision = '3a1a1057d834e6ba1ca5c044d818a9d4b37abdd4'
 $root = Join-Path $env:LOCALAPPDATA "FutureWorkFinder\$revision"
 $src = Join-Path $root "FutureWork-Finder-$revision"
 $py = Join-Path $root 'env\Scripts\python.exe'
@@ -55,7 +55,8 @@ if (!(Test-Path $py)) {
 if (!(Test-Path 'source.ready')) {
   Write-Host 'Downloading FutureWork Finder'
   Invoke-WebRequest -UseBasicParsing "https://codeload.github.com/Zubair-DLCS/FutureWork-Finder/zip/$revision" -OutFile app.zip
-  Expand-Archive -LiteralPath app.zip -DestinationPath $root -Force
+  & $py -m zipfile -e app.zip .
+  Check-Exit
   if (!(Test-Path "$src\app.py")) { throw 'Missing app.py' }
   New-Item -ItemType File source.ready | Out-Null
 }
