@@ -10,7 +10,7 @@ HEADING = re.compile(
     r"outlook|summary|perspectives?|concluding remarks|broader impact|ethic\w*|"
     r"open (?:issues|challenges|problems|research)|research (?:gaps|directions|agenda)|"
     r"challenges|references|bibliography|acknowledg\w+|appendi(?:x|ces))\b[^.?!]{0,70})[:.]?$", re.I)
-BOUNDARY = re.compile(r'(?<!et al\.)(?<!e\.g\.)(?<!i\.e\.)(?<!Fig\.)(?<!Eq\.)(?<!Dr\.)(?<!Prof\.)(?<!Mrs\.)(?<!Mr\.)(?<!Ms\.)(?<!Figs\.)(?<!Eqs\.)(?<!vs\.)(?<!No\.)(?<!Sec\.)(?<![A-Z]\.[A-Z]\.)(?<=[.?!])\s+(?=[A-Z0-9(\["“•])')
+BOUNDARY = re.compile(r'(?<!et al\.)(?<!e\.g\.)(?<!i\.e\.)(?<!Fig\.)(?<!Eq\.)(?<!Dr\.)(?<!Prof\.)(?<!Mrs\.)(?<!Mr\.)(?<!Ms\.)(?<!Figs\.)(?<!Eqs\.)(?<!vs\.)(?<!No\.)(?<!Sec\.)(?<=[.?!])\s+(?=\d+ (?:trials|participants|patients|papers|samples|studies)\b|[A-Z(\["“•])')
 
 
 def running_lines(doc):
