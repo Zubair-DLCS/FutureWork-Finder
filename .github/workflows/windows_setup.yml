@@ -1,0 +1,47 @@
+name: Windows launcher smoke test
+on:
+  push:
+    branches: [feature/local-workbench]
+    paths: ['FutureWork-Install.cmd','.github/workflows/windows_setup.yml']
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install in a user folder and launch twice
+        shell: pwsh
+        run: |
+          $env:LOCALAPPDATA = Join-Path $env:RUNNER_TEMP 'Test User'
+          $env:STREAMLIT_SERVER_HEADLESS = 'true'
+          $here = New-Item -ItemType Directory (Join-Path $env:RUNNER_TEMP 'Launcher folder')
+          Copy-Item FutureWork-Install.cmd $here
+          foreach ($port in 8641,8642) {
+            $env:STREAMLIT_SERVER_PORT = "$port"
+            $p = Start-Process cmd.exe -ArgumentList '/d /c FutureWork-Install.cmd' -WorkingDirectory $here.FullName -PassThru -NoNewWindow
+            try {
+              $ready = $false
+              for ($i=0; $i -lt 180; $i++) {
+                if ($p.HasExited) { throw "Launcher exited $($p.ExitCode)" }
+                try {
+                  $status = Invoke-RestMethod "http://localhost:$port/_stcore/health" -TimeoutSec 2
+                  if ($status -eq 'ok') { $ready = $true; break }
+                } catch {}
+                Start-Sleep 2
+              }
+              if (!$ready) { throw 'No local server' }
+              Write-Host "Passed health check on $port"
+            } finally {
+              if (!$p.HasExited) { taskkill /PID $p.Id /T /F }
+            }
+          }
+          $root = (Get-ChildItem "$env:LOCALAPPDATA\FutureWorkFinder" -Directory)[0].FullName
+          Set-Location (Get-ChildItem "$root\FutureWork-Finder-*" -Directory)[0].FullName
+          & "$root\env\Scripts\python.exe" -m pytest -q tests/test_workbench.py
