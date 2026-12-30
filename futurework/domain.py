@@ -37,7 +37,9 @@ def scores(records, domain):
 def extract(records,domain,review_queue=None):
     if not records:
         return []
-    values,cutoff=scores(records,domain)
+    from . import full
+    score_fn = full.scores if domain in full.MODELS else scores
+    values,cutoff=score_fn(records,domain)
     if len(values)!=len(records) or any(not math.isfinite(v) or not 0<=v<=1 for v in values):
         raise ValueError('Invalid domain scores')
     items=[]

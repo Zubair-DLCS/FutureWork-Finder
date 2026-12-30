@@ -1,0 +1,35 @@
+name: Local workbench
+on:
+  push:
+    branches: [feature/local-workbench]
+    paths: ['futurework/**','app.py','main.py','tests/**','.github/workflows/workbench.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: 2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: bash benchmarks/domain_setup.sh
+      - run: python -m pytest -q
+      - name: Test archived checkpoints while original artifacts are retained
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          ln -s "$HOME/.cache/fwf-scibert" model
+          for id in 18064237678 18065248525; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > model.zip
+            python -m futurework.full model.zip
+          done
+          python -m pytest -q tests/live_full.py tests/live_domain.py
+      - run: python -m benchmarks.semantic_pdf --mode domain-nlp
