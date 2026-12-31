@@ -1,0 +1,52 @@
+name: Compare hard negatives
+on:
+  push:
+    branches: [feature/precision-review]
+    paths: [benchmarks/precision_review.py, tests/test_precision_review.py, .github/workflows/precision_review.yml]
+  workflow_dispatch:
+    inputs:
+      scores:
+        description: Frozen historical scores run ID
+        required: true
+        default: '52986416210'
+permissions:
+  contents: read
+  actions: read
+  checks: read
+env:
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q -r requirements.txt pyarrow==21.0.0 scikit-learn==1.8.0
+      - run: curl -fsSL --retry 4 https://raw.githubusercontent.com/xiangyi-njust/FWS/main/Dataset/Corpus_For_FWS_Recognition.csv -o fws.csv
+      - run: python -m pytest -q
+      - name: Wait for all frozen scores
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.scores || '52986416210' }}
+        run: |
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]] || exit 1
+          gh run watch "$RUN_ID" --interval 40 --exit-status
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: public-scores-*
+          merge-multiple: true
+          run-id: ${{ inputs.scores || '52986416210' }}
+          github-token: ${{ github.token }}
+          path: cache
+      - run: python -u -m benchmarks.precision_review
+      - uses: actions/upload-artifact@v4
+        with:
+          name: precision-report
+          path: precision-report.json
+          if-no-files-found: error
