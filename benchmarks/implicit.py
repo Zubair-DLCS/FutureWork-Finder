@@ -120,10 +120,13 @@ def run(name):
         if step % 10 == 0:
             print('STEP',step,len(blocks),loss.item(),flush=True)
     out = 'implicit-'+name+'.safetensors'
-    save_file(net.state_dict(),out,metadata={'target_tokens':str(LIMIT),'base':digest,'cutoff':str(cutoff)})
+    state = {key: value.contiguous() for key, value in net.state_dict().items()}
+    save_file(state,out,metadata={'target_tokens':str(LIMIT),'base':digest,'cutoff':str(cutoff)})
     with open(out,'rb') as stream:
         print('CHECKPOINT',hashlib.file_digest(stream,'sha256').hexdigest(),flush=True)
-    net.load_state_dict(load_file(out))
+    restored = load_file(out)
+    assert all(torch.equal(value, restored[key]) for key, value in state.items())
+    net.load_state_dict(restored, strict=True)
     score('trained')
 
 
