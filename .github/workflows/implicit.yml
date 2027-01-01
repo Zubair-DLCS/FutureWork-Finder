@@ -1,0 +1,41 @@
+name: Long input and implicit proposals
+on:
+  push:
+    branches: [feature/implicit-context]
+    paths: [benchmarks/implicit.py, .github/workflows/implicit.yml, tests/test_implicit.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [control, expanded]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: full-${{ matrix.model }}
+          run-id: 52293959547
+          github-token: ${{ github.token }}
+          path: model
+      - run: bash benchmarks/domain_setup.sh && pip install -q pyarrow==21.0.0
+      - run: ln -s "$HOME/.cache/fwf-scibert/"* model/
+      - run: python -m pytest -q tests/test_implicit.py tests/test_fresh.py
+      - run: python -u -m benchmarks.implicit ${{ matrix.model }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: implicit-${{ matrix.model }}
+          path: implicit-*.safetensors
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
