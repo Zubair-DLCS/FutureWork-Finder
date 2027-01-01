@@ -1,0 +1,38 @@
+name: Verify frozen ensemble
+on:
+  push:
+    branches: [feature/ensemble-validation]
+    paths: [benchmarks/ensemble.py, benchmarks/frozen_ensemble.py, tests/test_score_ensemble.py, .github/workflows/score_ensemble.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: implicit-*
+          merge-multiple: true
+          run-id: 53092886859
+          github-token: ${{ github.token }}
+          path: model
+      - run: bash benchmarks/domain_setup.sh && pip install -q pyarrow==21.0.0
+      - run: ln -s "$HOME/.cache/fwf-scibert/"* model/
+      - run: python -m pytest -q
+      - run: python -u -m benchmarks.frozen_ensemble
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ensemble-checkpoints
+          path: model/implicit-*.safetensors
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 0
